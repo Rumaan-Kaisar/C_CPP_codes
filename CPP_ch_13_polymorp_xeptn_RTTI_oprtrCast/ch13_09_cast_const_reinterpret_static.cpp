@@ -45,22 +45,37 @@
 
 
 
+/* Example 4: Following program demonstrates the use of reinterpret_cast.
+                Here reinterpret_cast converts the "pointer p" into an "integer".
+                This conversion represents a fundamental type change and is a good use of reinterpret_cast.
+*/
+
+
+#include <iostream>
+
+int main() {
+    int i;
+    char *p = " This is a string ";
+
+    i = reinterpret_cast <int>(p);  // cast pointer to integer
+    std::cout << i;
+
+    return 0;
+}
+
+
+
+
+
+
+
+
 /* 
 
 
 
 
 
-
-   Example 4: The following program demonstrates the use of reinterpret_cast.
-int main() {    int i;
-char *p = " This is a string ";
-
-i = reinterpret_cast <int> (p);         // cast pointer to integer 
-cout << i;
-return 0;}
-
-   Here reinterpret_cast converts the pointer p into an integer. This conversion represents a fundamental type change and is a good use of reinterpret_cast.
 
 
 
@@ -96,22 +111,9 @@ return 0;}
 */  
 
 
-1. The following program demonstrates the use of reinterpret cast.
-// An example that uses reinterpret_cast .
-# include <iostream >
-using namespace std ;
-int main ()
-{
-int i;
-char *p = " This is a string ";
-i = reinterpret_cast <int > (p); // cast pointer to integer
-cout << i;
-return 0;
-}
-Here reinterpret cast converts the pointer p into an integer. This conversion represents
-a fundamental type change and is a good use of reinterpret cast.
-328RUN-TIME TYPE IDENTIFICATION AND THE CASTING OPERATORS
-12.3. USING const cast, reinterpret cast, AND static cast
+
+
+
 
 
 2. The following program demonstrates const cast.
