@@ -73,10 +73,11 @@ int main() {
 #include <cstdint>
 
 int main() {
+    int i;
     char *p = " This is a string ";
 
     // works !!!
-    int i = reinterpret_cast<std::intptr_t>(p);
+    i = reinterpret_cast<std::intptr_t>(p);
     std::cout << i;
 
     return 0;
@@ -84,17 +85,23 @@ int main() {
 
 
 
-intptr_t is a signed integer type in C and C++ guaranteed to be wide enough to hold a memory pointer (void *) without losing data. 
-Any valid pointer can be converted to intptr_t and safely cast back to the original pointer.
+/* --------  intptr_t  --------
 
-What is intptr_t?
-- Defined in <cstdint>.
-- Signed integer type.
-- Specifically designed to hold a converted object pointer.
-- Its size depends on the platform.
+    intptr_t is a signed integer type in C and C++ guaranteed to be wide enough 
+        to hold a memory pointer (void *) without losing data. 
+
+    Any valid pointer can be converted to intptr_t and safely cast back to the original pointer.
+
+    What is intptr_t?
+        - Defined in <cstdint>.
+        - Signed integer type.
+        - Specifically designed to hold a converted object pointer.
+        - Its size depends on the platform.
+*/
 
 
 
+// ----  rev[30-Nov-2026]  ----
 
 /* 
 
