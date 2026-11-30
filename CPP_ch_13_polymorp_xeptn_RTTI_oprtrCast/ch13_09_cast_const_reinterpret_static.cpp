@@ -46,7 +46,7 @@
 
 
 
-/* Example 4: Following program demonstrates the use of reinterpret_cast.
+/* Example 1: Following program demonstrates the use of reinterpret_cast.
                 Here reinterpret_cast converts the "pointer p" into an "integer".
                 This conversion represents a fundamental type change and is a good use of reinterpret_cast.
 */
@@ -64,11 +64,10 @@ int main() {
     return 0;
 }
 
+// error:   cast from 'char*' to 'int' loses precision
+//          use intptr_t
 
-intptr_t is a signed integer type in C and C++ guaranteed to be wide enough to hold a memory pointer (void *) without losing data. 
-Any valid pointer can be converted to intptr_t and safely cast back to the original pointer.
-
-
+// version 2
 
 #include <iostream>
 #include <cstdint>
@@ -85,19 +84,19 @@ int main() {
 
 
 
+intptr_t is a signed integer type in C and C++ guaranteed to be wide enough to hold a memory pointer (void *) without losing data. 
+Any valid pointer can be converted to intptr_t and safely cast back to the original pointer.
+
+What is intptr_t?
+- Defined in <cstdint>.
+- Signed integer type.
+- Specifically designed to hold a converted object pointer.
+- Its size depends on the platform.
 
 
 
 
 /* 
-
-
-
-
-
-
-
-
 
    Example 5 :The following program demonstrates const_cast.
 void f( const int *p) {     int *v;
