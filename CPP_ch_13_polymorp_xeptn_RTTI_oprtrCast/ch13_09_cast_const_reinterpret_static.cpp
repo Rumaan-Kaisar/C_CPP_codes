@@ -70,6 +70,21 @@ Any valid pointer can be converted to intptr_t and safely cast back to the origi
 
 
 
+#include <iostream>
+#include <cstdint>
+
+int main() {
+    char *p = " This is a string ";
+
+    // works !!!
+    int i = reinterpret_cast<std::intptr_t>(p);
+    std::cout << i;
+
+    return 0;
+}
+
+
+
 
 
 
