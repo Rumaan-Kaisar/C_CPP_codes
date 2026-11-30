@@ -45,11 +45,11 @@
 
 
 
+
 /* Example 4: Following program demonstrates the use of reinterpret_cast.
                 Here reinterpret_cast converts the "pointer p" into an "integer".
                 This conversion represents a fundamental type change and is a good use of reinterpret_cast.
 */
-
 
 #include <iostream>
 
@@ -57,12 +57,16 @@ int main() {
     int i;
     char *p = " This is a string ";
 
+    // won't work !!!!
     i = reinterpret_cast <int>(p);  // cast pointer to integer
     std::cout << i;
 
     return 0;
 }
 
+
+intptr_t is a signed integer type in C and C++ guaranteed to be wide enough to hold a memory pointer (void *) without losing data. 
+Any valid pointer can be converted to intptr_t and safely cast back to the original pointer.
 
 
 
