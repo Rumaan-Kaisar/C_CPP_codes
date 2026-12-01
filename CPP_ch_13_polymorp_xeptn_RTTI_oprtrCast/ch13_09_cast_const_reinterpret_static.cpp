@@ -20,6 +20,9 @@
     The most common use of const_cast is to remove "const-ness".
     The target_type must be the same as the source type, except for const or volatile attributes.
 
+    Use const_cast with care, 
+        beacause to cast way const-ness is a potentially DANGEROUS feature.
+
 
     --------  static_cast  --------
 
@@ -105,12 +108,9 @@ int main() {
 
 /* Example 2: Following program demonstrates const_cast.
 
-
-
-   As you can see, x was modified by f() even though the parameter to f() was specified as a const pointer.
-   It must be stressed that the use of const_cast to cast way const-ness is a potentially dangerous feature. Use it with care.
-
+                Notice, x was modified by f() even though the parameter to f() was specified as a const pointer.
 */
+
 void f( const int *p) {     int *v;
 v = const_cast <int *> (p); // cast away const - ness 
 *v = 100;   // now , modify object through v 
