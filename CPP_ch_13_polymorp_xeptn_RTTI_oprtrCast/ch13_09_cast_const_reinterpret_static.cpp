@@ -32,6 +32,9 @@
     It can also be used for any standard conversion.
     No "run-time checks" are performed.
 
+    "static_cast" is essentially a substitute for the original "cast" operator.
+        It simply performs a non-polymorphic cast. 
+
 
     --------  reinterpret_cast  --------
 
@@ -104,7 +107,6 @@ int main() {
 
 
 
-// ----  rev[01-Dec-2026]  ----
 
 /* Example 2: Following program demonstrates const_cast.
 
@@ -141,6 +143,7 @@ int main() {
 
 
 
+// ----  rev[02-Dec-2026]  ----
 
 
 
@@ -148,14 +151,10 @@ int main() {
 
 
 
+/* Example 3: The static_cast operator is essentially a substitute for the original "cast" operator.
+It simply performs a non-polymorphic cast. 
 
-/*  
-
-
-
-
-
-   Example 3: The static_cast operator is essentially a substitute for the original cast operator. It simply performs a non-polymorphic cast. For example, the following casts a float into an int.
+For example, the following casts a float into an int.
 int main() {    int i; float f;
 f = 199.22;
 i = static_cast <int> (f);
