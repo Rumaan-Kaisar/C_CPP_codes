@@ -151,46 +151,32 @@ int main() {
 
 
 
-/* Example 3: The static_cast operator is essentially a substitute for the original "cast" operator.
-It simply performs a non-polymorphic cast. 
+/* Example 3: static_cast is simply performs a non-polymorphic cast.
+                Just like the original "cast" operator.
 
-For example, the following casts a float into an int.
-int main() {    int i; float f;
-f = 199.22;
-i = static_cast <int> (f);
-cout << i;
-return 0;}
+                For example, the following casts a "float" into an "int".
+*/
 
+#include <iostream>
 
-*/  
+int main() {
+    int i;
+    float f;
 
+    f = 199.22;
+    i = static_cast <int>(f);   // float to int cast
+    std::cout << i;
 
-
-
-
-
-
-3. The static cast operator is essentially a substitute for the original cast operator. It
-simply performs a non-polymorphic cast. For example, the following casts a float into an
-int.
-// use static_cast
-# include <iostream >
-using namespace std ;
-int main ()
-{
-int i;
-float f;
-f = 199.22;
-i = static_cast <int > (f);
-329TEACH YOURSELF
-C++
-cout << i;
-return 0;
+    return 0;
 }
+
+
+
 
 
 EXERCISES
 1. Explain the rationale for const cast, reinterpret cast, and static cast.
+
 2. The following program contains an error. Show how to fix it using a const cast.
 # include <iostream >
 using namespace std ;
@@ -206,4 +192,5 @@ f(x);
 cout << x << endl ;
 return 0;
 }
+
 3. Explain why const cast should normally be reserved for special cases.
