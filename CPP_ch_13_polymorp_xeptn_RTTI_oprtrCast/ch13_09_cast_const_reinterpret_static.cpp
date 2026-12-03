@@ -162,8 +162,6 @@ int main() {
 
 
 
-// ----  rev[03-Dec-2026]  ----
-
 
 /* Example 4: Explain why we use const_cast, reinterpret_cast, and static_cast in C++.
 
@@ -175,7 +173,7 @@ int main() {
                 static_cast:        Performs safe, compile-time type conversions.
 */
 
-EXERCISES
+
 
 
 /* Example 5: Following program contains an error. Show how to fix it using a const_cast. 
@@ -184,7 +182,7 @@ EXERCISES
                 #include <iostream>
 
                 void f(const double &i) {
-                    i = 100; // Error -- fix using const_cast
+                    i = 100;    // Error -- fix using const_cast
                 }
 
                 int main() {
@@ -201,7 +199,9 @@ EXERCISES
 #include <iostream>
 
 void f(const double &i) {
-    i = 100; // Error -- fix using const_cast
+    // Error fixed using const_cast, by removing const-ness
+    double &v = const_cast<double &>(i);
+    v = 100.0;
 }
 
 int main() {
@@ -215,29 +215,10 @@ int main() {
 }
 
 
+// ----  rev[03-Dec-2026]  ----
 
 
 3. Explain why const cast should normally be reserved for special cases.
-
-
-
-
-2. # include <iostream >
-using namespace std ;
-void f( const double &i)
-{
-double &v = const_cast < double &> (i);
-v = 100.0;
-}
-int main ()
-{
-double x = 98.6;
-cout << x << endl ;
-f(x);
-cout << x << endl ;
-return 0;
-}
-
 
 3. Since const cast overrides the const specifier, it allows unexpected modifications to
 objects.
