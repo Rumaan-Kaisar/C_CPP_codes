@@ -141,16 +141,6 @@ int main() {
 
 
 
-
-
-// ----  rev[02-Dec-2026]  ----
-
-
-
-
-
-
-
 /* Example 3: static_cast is simply performs a non-polymorphic cast.
                 Just like the original "cast" operator.
 
@@ -172,6 +162,7 @@ int main() {
 
 
 
+// ----  rev[03-Dec-2026]  ----
 
 
 EXERCISES
@@ -194,3 +185,25 @@ return 0;
 }
 
 3. Explain why const cast should normally be reserved for special cases.
+
+
+
+1. The new casting operators provide safer, more explicit ways to perform casts.
+2. # include <iostream >
+using namespace std ;
+void f( const double &i)
+{
+double &v = const_cast < double &> (i);
+v = 100.0;
+}
+int main ()
+{
+double x = 98.6;
+cout << x << endl ;
+f(x);
+cout << x << endl ;
+return 0;
+}
+3. Since const cast overrides the const specifier, it allows unexpected modifications to
+objects.
+
