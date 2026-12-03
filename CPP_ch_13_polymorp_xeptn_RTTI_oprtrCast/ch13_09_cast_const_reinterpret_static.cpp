@@ -165,8 +165,18 @@ int main() {
 // ----  rev[03-Dec-2026]  ----
 
 
+/* Example 4: Explain why we use const_cast, reinterpret_cast, and static_cast in C++.
+
+            ans:
+                These casting operators provide safer, more explicit ways to perform casts.
+                
+                const_cast:         Adds or removes const or volatile.
+                reinterpret_cast:   Converts one pointer or data type into another unrelated type.
+                static_cast:        Performs safe, compile-time type conversions.
+*/
+
 EXERCISES
-1. Explain the rationale for const cast, reinterpret cast, and static cast.
+
 
 2. The following program contains an error. Show how to fix it using a const cast.
 # include <iostream >
@@ -188,7 +198,7 @@ return 0;
 
 
 
-1. The new casting operators provide safer, more explicit ways to perform casts.
+
 2. # include <iostream >
 using namespace std ;
 void f( const double &i)
