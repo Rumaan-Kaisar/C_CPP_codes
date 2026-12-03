@@ -178,21 +178,44 @@ int main() {
 EXERCISES
 
 
-2. The following program contains an error. Show how to fix it using a const cast.
-# include <iostream >
-using namespace std ;
-void f( const double &i)
-{
-i = 100; // Error -- fix using const_cast
+/* Example 5: Following program contains an error. Show how to fix it using a const_cast. 
+
+
+                #include <iostream>
+
+                void f(const double &i) {
+                    i = 100; // Error -- fix using const_cast
+                }
+
+                int main() {
+                    double x = 98.6;
+
+                    std::cout << x << std::endl;
+                    f(x);
+                    std::cout << x << std::endl;
+
+                    return 0;
+                }
+*/
+
+#include <iostream>
+
+void f(const double &i) {
+    i = 100; // Error -- fix using const_cast
 }
-int main ()
-{
-double x = 98.6;
-cout << x << endl ;
-f(x);
-cout << x << endl ;
-return 0;
+
+int main() {
+    double x = 98.6;
+
+    std::cout << x << std::endl;
+    f(x);
+    std::cout << x << std::endl;
+
+    return 0;
 }
+
+
+
 
 3. Explain why const cast should normally be reserved for special cases.
 
@@ -214,6 +237,8 @@ f(x);
 cout << x << endl ;
 return 0;
 }
+
+
 3. Since const cast overrides the const specifier, it allows unexpected modifications to
 objects.
 
