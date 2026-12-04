@@ -215,13 +215,14 @@ int main() {
 }
 
 
-// ----  rev[03-Dec-2026]  ----
 
 
-/* Example 6: Why should you usually only use const_cast in special cases? */
+/* Example 6: Why should you usually only use const_cast in special cases? 
 
-
-
-3. Since const cast overrides the const specifier, it allows unexpected modifications to
-objects.
+            ans:
+                Because const_cast removes "const" protection,
+                    it can let code change values that weren't meant to be modified.
+                
+                By overriding the "const" specifier, it allows unexpected modifications to objects.
+*/
 
