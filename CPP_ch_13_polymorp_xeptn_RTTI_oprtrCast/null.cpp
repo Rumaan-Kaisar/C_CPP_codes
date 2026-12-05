@@ -23,6 +23,12 @@ At this point you should be able to perform the following exercises and answer t
 
 /* Example 1: Describe the operation of "typeid".
                 What header must you include in order to use "typeid"?
+
+ans:
+1. The typeid operator returns a reference to an object of the class type info that contains
+type information.
+
+2. You must include <typeinfo> that contains type information.
 */
 
 
@@ -30,7 +36,77 @@ At this point you should be able to perform the following exercises and answer t
 
 /* Example 3: Along with the standard cast, C++ also has four casting operators. 
                 Describe them and their usage?
+
+ans:
+3. The new casting operators are shown here:
+
+Operator Purpose
+dynamic cast Performs a polymorphic cast
+reinterpret cast Converts one type of pointer into another
+static cast Performs a "normal" cast
+const cast Casts away const-ness
 */
+
+
+
+/*  
+
+/*
+Example 1: What does the "typeid" operator do?
+            Which header file is required?
+
+Ans:
+1. typeid returns information about a variable's or object's data type.
+2. Include the <typeinfo> header to use it.
+*/
+
+
+/*
+Example 3: What are the four C++ casting operators and their uses?
+
+Ans:
+1. dynamic_cast  – Safely converts types in polymorphic classes.
+2. reinterpret_cast – Converts a pointer to another pointer type.
+3. static_cast  – Performs standard type conversions.
+4. const_cast   – Adds or removes const qualifiers.
+*/
+
+
+
+
+/*
+Example 1: What does the "typeid" operator do?
+            Which header file is required?
+
+Ans:
+1. typeid returns information about the data type of a variable or object.
+2. Include the <typeinfo> header to use the typeid operator.
+*/
+
+
+/*
+Example 3: What are the four C++ casting operators and their uses?
+
+Ans:
+1. dynamic_cast – Safely converts pointers or references between related
+   polymorphic class types (usually used in inheritance).
+
+2. reinterpret_cast – Converts a pointer or reference to a different
+   type without changing the underlying data.
+
+3. static_cast – Performs normal type conversions, such as converting
+   an int to a float or between related class types.
+
+4. const_cast – Adds or removes const or volatile qualifiers
+   from a variable or pointer.
+*/
+
+Note: dynamic_cast requires a polymorphic class (a class with at least one virtual function) when used for runtime-checked downcasting.
+
+
+*/
+
+
 
 
 
@@ -41,8 +117,7 @@ selected by the user.
 # include <typeinfo >
 using namespace std ;
 class A
-330RUN-TIME TYPE IDENTIFICATION AND THE CASTING OPERATORS
-SKILLS CHECK
+
 {
 virtual void f() {}
 };
@@ -86,8 +161,7 @@ of new. Be sure to check for errors.
 class called DataStruct. Create two concrete subclasses. Have one implement a stack, the
 other a queue. Create a function called DataStructFactory() that has this prototype.
 DataStruct * DataStructFactory ( char what );
-331TEACH YOURSELF
-C++
+
 Have DataStructFactory() create a stack if what is s and a queue if what is q. Return
 a pointer to the object created. Demonstrate that your factory function works.
 
@@ -123,17 +197,11 @@ the target type or an object from the target type. (Fill in the blank.)
 
 
 
-1. The typeid operator returns a reference to an object of the class type info that contains
-type information.
-2. You must include <typeinfo> that contains type information.
-3. The new casting operators are shown here:
-572ANSWERS
-MASTERY SKILLS CHECK: Chapter 12
-Operator Purpose
-dynamic cast Performs a polymorphic cast
-reinterpret cast Converts one type of pointer into another
-static cast Performs a "normal" cast
-const cast Casts away const-ness
+
+
+
+
+
 # include <iostream >
 # include <typeinfo >
 using namespace std ;
@@ -169,12 +237,14 @@ if( typeid (*p) == typeid (B))
 cout << "B object ";
 if( typeid (*p) == typeid (C))
 cout << "C object ";
-573TEACH YOURSELF
-C++
+
 return 0;
 }
+
 5. 4. The dynamic cast operator can replace typeid in situations in which typeid is being
 used to determine the validity of a polymorphic cast.
+
+
 6. The typeid operator returns a reference to a type info object.
 
 
@@ -208,6 +278,8 @@ return NULL ;
 }
 return NULL ;
 }
+
+
 2. Here is generator() recoded to use new(nothrow)
 // Use new ( nothrow )
 Shape * generator ()
@@ -219,8 +291,7 @@ return new ( nothrow ) Line ;
 case 1:
 return new ( nothrow ) Rectangle ;
 case 2:
-574ANSWERS
-REVIEW SKILLS CHECK: Chapter 13
+
 return new ( nothrow ) Triangle ;
 case 3:
 return new ( nothrow ) NullShape ;
@@ -271,8 +342,7 @@ return new ( nothrow ) Line ;
 case 1:
 return new ( nothrow ) Rectangle ;
 case 2:
-574ANSWERS
-REVIEW SKILLS CHECK: Chapter 13
+
 return new ( nothrow ) Triangle ;
 case 3:
 return new ( nothrow ) NullShape ;
