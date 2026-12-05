@@ -19,12 +19,24 @@
 
 Mastery Skills Check
 At this point you should be able to perform the following exercises and answer the questions.
-1. Describe the operation of typeid.
-2. What header must you include in order to use typeid?
-3. In addition to the standard cast, C++ defines four casting operators. What are they and
-what are they for?
+
+
+/* Example 1: Describe the operation of "typeid".
+                What header must you include in order to use "typeid"?
+*/
+
+
+
+
+/* Example 3: Along with the standard cast, C++ also has four casting operators. 
+                Describe them and their usage?
+*/
+
+
+
 4. Complete the following partial program so that it reports which type of object has been
 selected by the user.
+
 # include <iostream >
 # include <typeinfo >
 using namespace std ;
