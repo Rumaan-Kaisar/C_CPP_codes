@@ -21,14 +21,14 @@ Mastery Skills Check
 At this point you should be able to perform the following exercises and answer the questions.
 
 
-/* Example 1: Describe the operation of "typeid".
-                What header must you include in order to use "typeid"?
+/* Example 1: What does the "typeid" operator do? Describe.
+                Which header file is required in order to use "typeid"?
 
-ans:
-1. The typeid operator returns a reference to an object of the class type info that contains
-type information.
+            ans:
+                typeid returns information about the data type of a variable or object.
+                It returns a reference to an object of the class "type_info" that contains type information.
 
-2. You must include <typeinfo> that contains type information.
+                We must include <typeinfo> header that contains type information.
 */
 
 
@@ -51,14 +51,7 @@ const cast Casts away const-ness
 
 /*  
 
-/*
-Example 1: What does the "typeid" operator do?
-            Which header file is required?
 
-Ans:
-1. typeid returns information about a variable's or object's data type.
-2. Include the <typeinfo> header to use it.
-*/
 
 
 /*
@@ -74,14 +67,7 @@ Ans:
 
 
 
-/*
-Example 1: What does the "typeid" operator do?
-            Which header file is required?
 
-Ans:
-1. typeid returns information about the data type of a variable or object.
-2. Include the <typeinfo> header to use the typeid operator.
-*/
 
 
 /*
