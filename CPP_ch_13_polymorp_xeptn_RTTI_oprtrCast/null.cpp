@@ -34,64 +34,32 @@ At this point you should be able to perform the following exercises and answer t
 
 
 
-/* Example 3: Along with the standard cast, C++ also has four casting operators. 
+/* Example 2: Along with the standard cast, C++ also has four casting operators. 
                 Describe them and their usage?
 
-ans:
-3. The new casting operators are shown here:
+            ans:
+                Following are the four casting operators
 
-Operator Purpose
-dynamic cast Performs a polymorphic cast
-reinterpret cast Converts one type of pointer into another
-static cast Performs a "normal" cast
-const cast Casts away const-ness
+                dynamic_cast:
+                    Safely converts pointers or references between related polymorphic class types 
+                    dynamic cast Performs a polymorphic cast
+                    (usually used in inheritance).
+
+                reinterpret_cast:
+                    Converts a pointer or reference to a different type without changing the underlying data.
+
+                static_cast:
+                    Performs normal type conversions, such as converting an int to a float or between related class types.
+
+                const_cast:
+                    Adds or removes const or volatile qualifiers from a variable or pointer.
+                    (i.e. removes const-ness)
+
+
+            Note: 
+                dynamic_cast requires a polymorphic class (a class with at least one virtual function) 
+                when used for runtime-checked downcasting.
 */
-
-
-
-/*  
-
-
-
-
-/*
-Example 3: What are the four C++ casting operators and their uses?
-
-Ans:
-1. dynamic_cast  – Safely converts types in polymorphic classes.
-2. reinterpret_cast – Converts a pointer to another pointer type.
-3. static_cast  – Performs standard type conversions.
-4. const_cast   – Adds or removes const qualifiers.
-*/
-
-
-
-
-
-
-
-/*
-Example 3: What are the four C++ casting operators and their uses?
-
-Ans:
-1. dynamic_cast – Safely converts pointers or references between related
-   polymorphic class types (usually used in inheritance).
-
-2. reinterpret_cast – Converts a pointer or reference to a different
-   type without changing the underlying data.
-
-3. static_cast – Performs normal type conversions, such as converting
-   an int to a float or between related class types.
-
-4. const_cast – Adds or removes const or volatile qualifiers
-   from a variable or pointer.
-*/
-
-Note: dynamic_cast requires a polymorphic class (a class with at least one virtual function) when used for runtime-checked downcasting.
-
-
-*/
-
 
 
 
