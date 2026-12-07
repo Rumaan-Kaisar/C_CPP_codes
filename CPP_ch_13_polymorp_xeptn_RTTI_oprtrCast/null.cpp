@@ -144,18 +144,31 @@ return 0;
 
 
 // typeid
-/* 5. Explain how dynamic cast can sometimes be an alternative to typeid.
-6. What type of object is obtained by the typeid operator? 
+/* Example 5: 
+                Explain how can dynamic_cast sometimes be used as an alternative to typeid?
+                What kind of object does the typeid operator return?
 
-5. The dynamic cast operator can replace typeid in situations in which typeid is being
-used to determine the validity of a polymorphic cast.
+            ans:
+                The "dynamic_cast" operator can be used instead of "typeid" when 
+                    we want to determine the validity of a "polymorphic cast".
 
+                    i.e. to check whether an object can be safely converted from one class type to another 
+                    (polymorphic casting). 
+
+                    If the conversion is successful, it means the object is compatible with the target type.
 
 6. The typeid operator returns a reference to a type info object.
 
 
-5. How can dynamic_cast sometimes be used as an alternative to typeid?
-The dynamic_cast operator can be used instead of typeid when we want to check whether an object can be safely converted from one class type to another (polymorphic casting). If the conversion is successful, it means the object is compatible with the target type.
+
+
+
+
+
+
+
+
+
 6. What type of object is obtained by the typeid operator?
 The typeid operator returns a reference to a type_info object. This object contains information about the type of the expression or object being examined.
 
