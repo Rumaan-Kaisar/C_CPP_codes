@@ -62,7 +62,7 @@ At this point you should be able to perform the following exercises and answer t
 */
 
 
-
+// ----  rev[07-Dec-2026]  ----
 
 /* Example 4: Complete the following partial program so that it reports which type of object has been
 selected by the user. */
@@ -157,21 +157,10 @@ return 0;
 
                     If the conversion is successful, it means the object is compatible with the target type.
 
-6. The typeid operator returns a reference to a type info object.
 
-
-
-
-
-
-
-
-
-
-
-6. What type of object is obtained by the typeid operator?
-The typeid operator returns a reference to a type_info object. This object contains information about the type of the expression or object being examined.
-
+                The "typeid" operator returns a reference to a type_info object. 
+                This object contains information about the 
+                    type of the expression or object being examined.
 */
 
 
