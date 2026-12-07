@@ -64,8 +64,8 @@ At this point you should be able to perform the following exercises and answer t
 
 
 
-4. Complete the following partial program so that it reports which type of object has been
-selected by the user.
+/* Example 4: Complete the following partial program so that it reports which type of object has been
+selected by the user. */
 
 # include <iostream >
 # include <typeinfo >
@@ -152,6 +152,12 @@ used to determine the validity of a polymorphic cast.
 
 
 6. The typeid operator returns a reference to a type info object.
+
+
+5. How can dynamic_cast sometimes be used as an alternative to typeid?
+The dynamic_cast operator can be used instead of typeid when we want to check whether an object can be safely converted from one class type to another (polymorphic casting). If the conversion is successful, it means the object is compatible with the target type.
+6. What type of object is obtained by the typeid operator?
+The typeid operator returns a reference to a type_info object. This object contains information about the type of the expression or object being examined.
 
 */
 
