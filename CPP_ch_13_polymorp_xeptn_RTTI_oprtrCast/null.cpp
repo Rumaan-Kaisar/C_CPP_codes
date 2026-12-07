@@ -97,8 +97,63 @@ p = & a_ob ;
 // report type of object selected by user
 return 0;
 }
-5. Explain how dynamic cast can sometimes be an alternative to typeid.
-6. What type of object is obtained by the typeid operator?
+
+
+
+# include <iostream >
+# include <typeinfo >
+using namespace std ;
+class A
+{
+virtual void f() {}
+};
+class B : public A
+{
+};
+class C : public B
+{
+};
+int main ()
+{
+A *p, a_ob ;
+B b_ob ;
+C c_ob ;
+int i;
+cout << " Enter 0 for A objects , ";
+cout << "1 for B objects or ";
+cout << "2 for C objects .\n";
+cin >> i;
+if(i ==1)
+p = & b_ob ;
+else if(i ==2)
+p = & c_ob ;
+else
+p = & a_ob ;
+if( typeid (*p) == typeid (A))
+cout << "A object ";
+if( typeid (*p) == typeid (B))
+cout << "B object ";
+if( typeid (*p) == typeid (C))
+cout << "C object ";
+
+return 0;
+}
+
+
+
+
+
+// typeid
+/* 5. Explain how dynamic cast can sometimes be an alternative to typeid.
+6. What type of object is obtained by the typeid operator? 
+
+5. The dynamic cast operator can replace typeid in situations in which typeid is being
+used to determine the validity of a polymorphic cast.
+
+
+6. The typeid operator returns a reference to a type info object.
+
+*/
 
 
 
@@ -156,50 +211,7 @@ the target type or an object from the target type. (Fill in the blank.)
 
 
 
-# include <iostream >
-# include <typeinfo >
-using namespace std ;
-class A
-{
-virtual void f() {}
-};
-class B : public A
-{
-};
-class C : public B
-{
-};
-int main ()
-{
-A *p, a_ob ;
-B b_ob ;
-C c_ob ;
-int i;
-cout << " Enter 0 for A objects , ";
-cout << "1 for B objects or ";
-cout << "2 for C objects .\n";
-cin >> i;
-if(i ==1)
-p = & b_ob ;
-else if(i ==2)
-p = & c_ob ;
-else
-p = & a_ob ;
-if( typeid (*p) == typeid (A))
-cout << "A object ";
-if( typeid (*p) == typeid (B))
-cout << "B object ";
-if( typeid (*p) == typeid (C))
-cout << "C object ";
 
-return 0;
-}
-
-5. 4. The dynamic cast operator can replace typeid in situations in which typeid is being
-used to determine the validity of a polymorphic cast.
-
-
-6. The typeid operator returns a reference to a type info object.
 
 
 
