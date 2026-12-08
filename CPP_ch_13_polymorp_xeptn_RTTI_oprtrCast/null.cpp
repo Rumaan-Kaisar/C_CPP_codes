@@ -100,8 +100,8 @@ At this point you should be able to perform the following exercises and answer t
                 }
 */
 
-# include <iostream>
-# include <typeinfo>
+#include <iostream>
+#include <typeinfo>
 
 class A {
     virtual void f() {}
@@ -134,16 +134,9 @@ int main() {
 
 
 
-# include <iostream >
-# include <typeinfo >
-using namespace std ;
-class A
-{
-virtual void f() {}
-};
-class B : public A
-{
-};
+
+
+
 class C : public B
 {
 };
