@@ -64,37 +64,72 @@ At this point you should be able to perform the following exercises and answer t
 
 // ----  rev[07-Dec-2026]  ----
 
-/* Example 4: Complete the program to identify the type of object selected by the user. */
+/* Example 4: Complete the program to identify the type of object selected by the user. 
+
+
+                #include <iostream>
+                #include <typeinfo>
+
+                class A {
+                    virtual void f() {}
+                };
+
+                class B : public A {
+                };
+
+
+                int main() {
+                    A *p, a_ob;
+                    B b_ob;
+                    C c_ob;
+                    int i;
+
+                    std::cout << " Enter 0 for A objects , ";
+                    std::cout << "1 for B objects or ";
+                    std::cout << "2 for C objects .\n";
+
+                    std::cin >> i;
+
+                    if(i==1) p = &b-Ob;
+                    else if(i==2) p = & c_ob;
+                    else p = & a_ob;
+
+                    // report type of object selected by user
+
+                    return 0;
+                }
+*/
 
 # include <iostream>
 # include <typeinfo>
 
-class A
+class A {
+    virtual void f() {}
+};
 
-{
-virtual void f() {}
+class B : public A {
 };
-class B : public A
-{
-};
-int main ()
-{
-A *p, a_ob ;
-B b_ob ;
-C c_ob ;
-int i;
-cout << " Enter 0 for A objects , ";
-cout << "1 for B objects or ";
-cout << "2 for C objects .\n";
-cin >> i;
-if(i ==1)
-p = &b-Ob;
-else if(i ==2)
-p = & c_ob ;
-else
-p = & a_ob ;
-// report type of object selected by user
-return 0;
+
+
+int main() {
+    A *p, a_ob;
+    B b_ob;
+    C c_ob;
+    int i;
+
+    std::cout << " Enter 0 for A objects , ";
+    std::cout << "1 for B objects or ";
+    std::cout << "2 for C objects .\n";
+
+    std::cin >> i;
+
+    if(i==1) p = &b-Ob;
+    else if(i==2) p = & c_ob;
+    else p = & a_ob;
+
+    // report type of object selected by user
+
+    return 0;
 }
 
 
