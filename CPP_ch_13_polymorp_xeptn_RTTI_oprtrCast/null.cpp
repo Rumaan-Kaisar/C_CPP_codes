@@ -62,7 +62,7 @@ At this point you should be able to perform the following exercises and answer t
 */
 
 
-// ----  rev[07-Dec-2026]  ----
+// ----  rev[08-Dec-2026]  ----
 
 /* Example 4: Complete the program to identify the type of object selected by the user. 
 
@@ -110,6 +110,10 @@ class A {
 class B : public A {
 };
 
+// creating C class
+class C : public B {
+};
+
 
 int main() {
     A *p, a_ob;
@@ -123,11 +127,17 @@ int main() {
 
     std::cin >> i;
 
-    if(i==1) p = &b-Ob;
-    else if(i==2) p = & c_ob;
-    else p = & a_ob;
+    if(i==1) 
+        p = &b-Ob;
+    else if(i==2) 
+        p = &c_ob;
+    else 
+        p = &a_ob;
 
     // report type of object selected by user
+    if( typeid(*p) == typeid(A) ) std::cout << "A object ";
+    if( typeid(*p) == typeid(B) ) std::cout << "B object ";
+    if( typeid(*p) == typeid(C) ) std::cout << "C object ";
 
     return 0;
 }
@@ -137,34 +147,9 @@ int main() {
 
 
 
-class C : public B
-{
-};
-int main ()
-{
-A *p, a_ob ;
-B b_ob ;
-C c_ob ;
-int i;
-cout << " Enter 0 for A objects , ";
-cout << "1 for B objects or ";
-cout << "2 for C objects .\n";
-cin >> i;
-if(i ==1)
-p = & b_ob ;
-else if(i ==2)
-p = & c_ob ;
-else
-p = & a_ob ;
-if( typeid (*p) == typeid (A))
-cout << "A object ";
-if( typeid (*p) == typeid (B))
-cout << "B object ";
-if( typeid (*p) == typeid (C))
-cout << "C object ";
 
-return 0;
-}
+
+
 
 
 
