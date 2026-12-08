@@ -64,12 +64,11 @@ At this point you should be able to perform the following exercises and answer t
 
 // ----  rev[07-Dec-2026]  ----
 
-/* Example 4: Complete the following partial program so that it reports which type of object has been
-selected by the user. */
+/* Example 4: Complete the program to identify the type of object selected by the user. */
 
-# include <iostream >
-# include <typeinfo >
-using namespace std ;
+# include <iostream>
+# include <typeinfo>
+
 class A
 
 {
