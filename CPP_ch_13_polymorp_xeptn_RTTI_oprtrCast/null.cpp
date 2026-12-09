@@ -90,7 +90,7 @@ At this point you should be able to perform the following exercises and answer t
 
                     std::cin >> i;
 
-                    if(i==1) p = &b-Ob;
+                    if(i==1) p = &b_Ob;
                     else if(i==2) p = & c_ob;
                     else p = & a_ob;
 
@@ -128,7 +128,7 @@ int main() {
     std::cin >> i;
 
     if(i==1) 
-        p = &b-Ob;
+        p = &b_ob;
     else if(i==2) 
         p = &c_ob;
     else 
