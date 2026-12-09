@@ -17,9 +17,6 @@
 
 // -=-=-=-=-=-=-    Mastery Skills Check    -=-=-=-=-=-=-
 
-Mastery Skills Check
-At this point you should be able to perform the following exercises and answer the questions.
-
 
 /* Example 1: What does the "typeid" operator do? Describe.
                 Which header file is required in order to use "typeid"?
@@ -62,7 +59,7 @@ At this point you should be able to perform the following exercises and answer t
 */
 
 
-// ----  rev[08-Dec-2026]  ----
+
 
 /* Example 4: Complete the program to identify the type of object selected by the user. 
 
@@ -146,15 +143,6 @@ int main() {
 
 
 
-
-
-
-
-
-
-
-
-
 // typeid
 /* Example 5: 
                 Explain how can dynamic_cast sometimes be used as an alternative to typeid?
@@ -179,64 +167,113 @@ int main() {
 
 // -=-=-=-=-=-=-=-=-    Cumulative Skills Check    -=-=-=-=-=-=-=-=-
 
+// ----  rev[09-Dec-2026]  ----
+
+
 Cumulative Skills Check
 This section checks how well you have integrated material in this chapter with that from the
 preceding chapter.
-1. Rework the program in Section 12.1, Example 4 so that it uses exception handling to
+
+/* 
+1. Rework "Example 4" in "ch13_07_rtti.cpp",  so that it uses exception handling to
 watch for an allocation failure within the generator() function.
+
+
+
 2. Change the generator() function from Question 1 so that it uses the nothrow version
 of new. Be sure to check for errors.
-3. Special Challenge: On your own, create a class hierarchy that has at its top an abstract
-class called DataStruct. Create two concrete subclasses. Have one implement a stack, the
-other a queue. Create a function called DataStructFactory() that has this prototype.
-DataStruct * DataStructFactory ( char what );
 
-Have DataStructFactory() create a stack if what is s and a queue if what is q. Return
-a pointer to the object created. Demonstrate that your factory function works.
+ */
 
 
 
+/*  Example 4: Although the previous examples show how to use typeid, they don't demonstrate its full potential 
+                because the types are known at compile time. 
+                
+                The next program is different: 
+                    it defines a simple class hierarchy for drawing shapes on the screen.
 
-// -=-=-=-=-=-=-=-    Review Skills Check    -=-=-=-=-=-=-=-
+                At the top of the hierarchy is the abstract class "Shape", with four concrete subclasses: 
+                    Line, 
+                    Square, 
+                    Rectangle, and 
+                    NullShape. 
+                    
+                The generator() function "randomly creates an object" using rand() and returns a "pointer" to it.
+                [Such a function is called an "object factory".]
 
-Before proceeding, you should be able to correctly answer the following questions and do the
-exercises.
-1. What are the casting operators and what do they do?
-2. What is type info?
-3. What operator determines the type of an object?
-4. Given this fragment, show how to determine whether p points to an object of Base or an
-object of Derived.
-class Base
-{
-virtual void f() {}
+                Inside main(), the program displays the "shape of each object", except for NullShape, which has no shape. 
+
+                Because the objects are created randomly, their types "cannot be known in advance".
+                Therefore, RTTI is needed to determine their actual types at "runtime".
+*/
+
+#include <iostream>
+#include <cstdlib>
+#include <typeinfo>
+
+class Shape {
+    public:
+        virtual void example() = 0;
 };
-class Derived : public Base
-{
+
+class Rectangle : public Shape {
+    public:
+        void example() {
+            std::cout << "*****\n*   *\n*   *\n*****\n\n";
+        }
 };
-int main ()
-{
-Base *p, b_ob ;
-Derived d_ob ;
-// ...
-5. A dynamic cast succeeds only if the object being cast is a pointer to either an object of
-the target type or an object from the target type. (Fill in the blank.)
-6. Can a dynamic cast cast away const-ness?
+
+class Triangle : public Shape {
+    public:
+        void example() {
+            std::cout << "*\n* *\n*  *\n*****\n\n";
+        }
+};
+
+class Line : public Shape {
+    public:
+        void example() {
+            std::cout << "*****\n\n";
+        }
+};
+
+class NullShape : public Shape {
+    public:
+        void example() { }
+};
+
+// A factory for objects derived from Shape.
+Shape * generator() {
+    switch(rand()%4) {
+        case 0: return new Line;
+        case 1: return new Rectangle;
+        case 2: return new Triangle;
+        case 3: return new NullShape;
+    }
+    return NULL;
+}
+
+
+int main() {
+    int i;
+    Shape *p;
+
+    for(i=0; i<10; i++) {
+        p = generator();    // get next object
+        std::cout << " class " << typeid(*p).name() << std::endl;
+
+        // draw object only if it is not a NullShape
+        if(typeid(*p) != typeid( NullShape ))
+        p-> example();
+    }
+
+    return 0;
+}
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+/*  
 
 
 1. Here is a version of generator() that uses exception handling to check for an allocation
@@ -287,6 +324,67 @@ return temp ;
 else
 return NULL ;
 }
+
+
+
+*/
+
+
+
+
+/* ----  Try with GPT  ----
+
+3. Special Challenge: On your own, create a class hierarchy that has at its top an abstract
+class called DataStruct. Create two concrete subclasses. Have one implement a stack, the
+other a queue. Create a function called DataStructFactory() that has this prototype.
+DataStruct * DataStructFactory ( char what );
+
+Have DataStructFactory() create a stack if what is s and a queue if what is q. Return
+a pointer to the object created. Demonstrate that your factory function works.
+
+*/
+
+
+// -=-=-=-=-=-=-=-    Review Skills Check    -=-=-=-=-=-=-=-
+
+Before proceeding, you should be able to correctly answer the following questions and do the
+exercises.
+1. What are the casting operators and what do they do?
+2. What is type info?
+3. What operator determines the type of an object?
+4. Given this fragment, show how to determine whether p points to an object of Base or an
+object of Derived.
+class Base
+{
+virtual void f() {}
+};
+class Derived : public Base
+{
+};
+int main ()
+{
+Base *p, b_ob ;
+Derived d_ob ;
+// ...
+5. A dynamic cast succeeds only if the object being cast is a pointer to either an object of
+the target type or an object from the target type. (Fill in the blank.)
+6. Can a dynamic cast cast away const-ness?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
