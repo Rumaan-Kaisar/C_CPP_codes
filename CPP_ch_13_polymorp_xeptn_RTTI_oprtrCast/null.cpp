@@ -280,27 +280,19 @@ Shape * generator() {
     return NULL;
 }
 
-Shape * generator ()
-{
-switch ( rand () % 4)
-{
-case 0:
-return new ( nothrow ) Line ;
-case 1:
-return new ( nothrow ) Rectangle ;
-case 2:
 
-return new ( nothrow ) Triangle ;
-case 3:
-return new ( nothrow ) NullShape ;
+Shape * generator() {
+    switch(rand()%4) {
+        case 0: return new(nothrow) Line;
+        case 1: return new(nothrow) Rectangle;
+        case 2: return new(nothrow) Triangle;
+        case 3: return new(nothrow) NullShape;
+    }
+    if(temp) 
+        return temp;
+    else 
+        return NULL;
 }
-if( temp )
-return temp ;
-else
-return NULL ;
-}
-
-
 
 
 int main() {
