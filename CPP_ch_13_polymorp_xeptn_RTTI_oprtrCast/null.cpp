@@ -174,24 +174,17 @@ Cumulative Skills Check
 This section checks how well you have integrated material in this chapter with that from the
 preceding chapter.
 
-/* 
-1. Rework "Example 4" in "ch13_07_rtti.cpp",  so that it uses exception handling to
-watch for an allocation failure within the generator() function.
+/*  Example 6: Rework "Example 4" in "ch13_07_rtti.cpp",  so that it uses "exception handling" to
+                watch for an allocation failure within the generator() function.
+
+            Version 2:
+                Change the generator() function so that it uses the "nothrow" version of "new".
+                Be sure to check for errors.
+*/
 
 
 
-2. Change the generator() function from Question 1 so that it uses the nothrow version
-of new. Be sure to check for errors.
-
- */
-
-
-
-/*  Example 4: Although the previous examples show how to use typeid, they don't demonstrate its full potential 
-                because the types are known at compile time. 
-                
-                The next program is different: 
-                    it defines a simple class hierarchy for drawing shapes on the screen.
+/*  Following defines a simple class hierarchy for drawing shapes on the screen.
 
                 At the top of the hierarchy is the abstract class "Shape", with four concrete subclasses: 
                     Line, 
