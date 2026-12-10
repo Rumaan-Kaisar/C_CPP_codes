@@ -262,35 +262,24 @@ Shape * generator() {
 }
 
 
+// --------  version 2  --------
+// generator() that use new(nothrow)
 
-
-
-
-
-int main() {
-    int i;
-    Shape *p;
-
-    for(i=0; i<10; i++) {
-        p = generator();    // get next object
-        std::cout << " class " << typeid(*p).name() << std::endl;
-
-        // draw object only if it is not a NullShape
-        if(typeid(*p) != typeid( NullShape ))
-        p-> example();
+Shape * generator() {
+    try {
+        switch(rand()%4) {
+            case 0: return new Line;
+            case 1: return new Rectangle;
+            case 2: return new Triangle;
+            case 3: return new NullShape;
+        }
     }
-
-    return 0;
+    catch(bad_alloc ba) {
+        return NULL;
+    }
+    return NULL;
 }
 
-
-
-/*  
-
-
-
-2. Here is generator() recoded to use new(nothrow)
-// Use new ( nothrow )
 Shape * generator ()
 {
 switch ( rand () % 4)
@@ -313,7 +302,26 @@ return NULL ;
 
 
 
-*/
+
+int main() {
+    int i;
+    Shape *p;
+
+    for(i=0; i<10; i++) {
+        p = generator();    // get next object
+        std::cout << " class " << typeid(*p).name() << std::endl;
+
+        // draw object only if it is not a NullShape
+        if(typeid(*p) != typeid( NullShape ))
+        p-> example();
+    }
+
+    return 0;
+}
+
+
+
+
 
 
 
