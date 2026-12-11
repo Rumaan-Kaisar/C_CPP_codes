@@ -255,7 +255,7 @@ Shape * generator() {
             case 3: return new NullShape;
         }
     }
-    catch(bad_alloc ba) {
+    catch(std::bad_alloc ba) {
         return NULL;
     }
     return NULL;
@@ -266,10 +266,10 @@ Shape * generator() {
 // generator() that use new(nothrow)
 Shape * generator() {
     switch(rand()%4) {
-        case 0: return new(nothrow) Line;
-        case 1: return new(nothrow) Rectangle;
-        case 2: return new(nothrow) Triangle;
-        case 3: return new(nothrow) NullShape;
+        case 0: return new(std::nothrow) Line;
+        case 1: return new(std::nothrow) Rectangle;
+        case 2: return new(std::nothrow) Triangle;
+        case 3: return new(std::nothrow) NullShape;
     }
     if(temp) 
         return temp;
@@ -314,13 +314,26 @@ a pointer to the object created. Demonstrate that your factory function works.
 */
 
 
+
+
+
 // -=-=-=-=-=-=-=-    Review Skills Check    -=-=-=-=-=-=-=-
 
 Before proceeding, you should be able to correctly answer the following questions and do the
 exercises.
 1. What are the casting operators and what do they do?
+
+
+
+
 2. What is type info?
+
+
+
 3. What operator determines the type of an object?
+
+
+
 4. Given this fragment, show how to determine whether p points to an object of Base or an
 object of Derived.
 class Base
@@ -335,8 +348,14 @@ int main ()
 Base *p, b_ob ;
 Derived d_ob ;
 // ...
+
+
+
 5. A dynamic cast succeeds only if the object being cast is a pointer to either an object of
 the target type or an object from the target type. (Fill in the blank.)
+
+
+
 6. Can a dynamic cast cast away const-ness?
 
 
