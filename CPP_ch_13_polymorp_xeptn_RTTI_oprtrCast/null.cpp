@@ -264,6 +264,7 @@ Shape * generator() {
 
 // --------  version 2  --------
 // generator() that use new(nothrow)
+/*
 Shape * generator() {
     switch(rand()%4) {
         case 0: return new(std::nothrow) Line;
@@ -274,6 +275,24 @@ Shape * generator() {
     if(temp) 
         return temp;
     else 
+        return NULL;
+} 
+*/
+
+// correction: use temp to store the returned pointer and check it with if-else:
+Shape * generator() {
+    Shape *temp = NULL;
+
+    switch(rand()%4) {
+        case 0: temp = new(std::nothrow) Line; break;
+        case 1: temp = new(std::nothrow) Rectangle; break;
+        case 2: temp = new(std::nothrow) Triangle; break;
+        case 3: temp = new(std::nothrow) NullShape; break;
+    }
+
+    if(temp)
+        return temp;
+    else
         return NULL;
 }
 
