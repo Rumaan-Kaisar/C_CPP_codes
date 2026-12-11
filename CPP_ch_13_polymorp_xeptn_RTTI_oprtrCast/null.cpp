@@ -264,23 +264,6 @@ Shape * generator() {
 
 // --------  version 2  --------
 // generator() that use new(nothrow)
-
-Shape * generator() {
-    try {
-        switch(rand()%4) {
-            case 0: return new Line;
-            case 1: return new Rectangle;
-            case 2: return new Triangle;
-            case 3: return new NullShape;
-        }
-    }
-    catch(bad_alloc ba) {
-        return NULL;
-    }
-    return NULL;
-}
-
-
 Shape * generator() {
     switch(rand()%4) {
         case 0: return new(nothrow) Line;
