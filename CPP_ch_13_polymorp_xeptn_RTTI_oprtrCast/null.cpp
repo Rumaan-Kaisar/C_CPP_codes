@@ -167,7 +167,6 @@ int main() {
 
 // -=-=-=-=-=-=-=-=-    Cumulative Skills Check    -=-=-=-=-=-=-=-=-
 
-// ----  rev[10-Dec-2026]  ----
 
 
 /*  Example 6: Rework "Example 4" in "ch13_07_rtti.cpp",  so that it uses "exception handling" to
@@ -319,6 +318,7 @@ int main() {
 
 
 
+// ----  rev[10-Dec-2026]  ----
 
 /* ----  Try with GPT  ----
 
@@ -397,31 +397,6 @@ the target type or an object from the target type. (Fill in the blank.)
 
 
 
-1. Here is a version of generator() that uses exception handling to check for an allocation
-failure.
-// Use exception handling to check for allocation failure .
-Shape * generator ()
-{
-try
-{
-switch ( rand () % 4)
-{
-case 0:
-return new Line ;
-case 1:
-return new Rectangle ;
-case 2:
-return new Triangle ;
-case 3:
-return new NullShape ;
-}
-}
-catch ( bad_alloc ba)
-{
-return NULL ;
-}
-return NULL ;
-}
 2. Here is generator() recoded to use new(nothrow)
 // Use new ( nothrow )
 Shape * generator ()
