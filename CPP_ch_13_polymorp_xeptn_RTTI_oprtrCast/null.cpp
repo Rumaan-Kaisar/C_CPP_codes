@@ -377,3 +377,18 @@ the target type or an object from the target type. (Fill in the blank.)
 
 6. Can a dynamic cast cast away const-ness?
 
+1. In addition to the C-like cast, the casting operators are
+Operator Purpose
+dynamic cast Performs a polymorphic cast
+reinterpret cast Converts one type of pointer into another
+static cast Performs a "normal" cast
+const cast Casts away const-ness
+2. type info is a class that encapsulates information about a data type. A reference to a
+type info object is returned by the typeid operator.
+3. typeid.
+4. if( typeid ( Derived ) == typeid (*p))
+cout << "p points to derived object \n";
+else
+cout << "p points to a Base object \n";
+5. The missing word is "derived."
+6. No.
