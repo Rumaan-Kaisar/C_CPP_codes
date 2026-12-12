@@ -392,3 +392,262 @@ else
 cout << "p points to a Base object \n";
 5. The missing word is "derived."
 6. No.
+
+
+
+#include <iostream>
+#include <cstdlib>
+
+class list{
+    public:
+        list *head;     // first node
+        list *tail;     // last node
+        list *next;     // next node
+
+        int num;        // stored value
+
+        list(){ head = tail = next = NULL; }
+
+        // pure virtual functions
+        virtual void store(int i) = 0;
+        virtual int retrieve() = 0;
+};
+
+
+// Queue class
+class queue : public list {
+    public:
+        void store(int i);
+        int retrieve();
+};
+
+
+// Stack class
+class stack : public list {
+    public:
+        void store(int i);
+        int retrieve();
+};
+
+
+// sorted list class
+class sorted : public list {
+    public:
+        void store(int i);
+        int retrieve();
+};
+
+
+// ----- Queue operations -----
+
+void queue::store(int i){
+    // insert at rear (FIFO)
+
+    list *item;            // new node
+    item = new queue;
+
+    if(!item){
+        std::cout << "Allocation error.\n";
+        exit(1);
+    }
+
+    item->num = i;         // save value
+
+    // put on end of list
+    if(tail) tail->next = item; // link last node
+    tail = item;                // update rear
+    item->next = NULL;
+
+    if(!head) head = tail;      // first node
+}
+
+
+int queue::retrieve(){
+    // remove from front
+
+    int i;
+    list *p;
+
+    if(!head){
+        std::cout << "List empty.\n";
+        return 0;
+    }
+
+    // remove from start of list
+    i = head->num;        // get value
+    p = head;             // old front
+    head = head->next;    // move front
+    delete p;             // free memory
+
+    return i;
+}
+
+
+// ----- Stack operations -----
+
+void stack::store(int i){
+    // push at top (LIFO)
+
+    list *item;         // new node
+    item = new stack;
+
+    if(!item){
+        std::cout << "Allocation error.\n";
+        exit(1);
+    }
+
+    item->num = i;        // save value
+
+    // put on front of list for stack - like operation
+    if(head) item->next = head; // link old top
+    head = item;                // new top
+
+    if(!tail) tail = head;      // first node
+}
+
+
+int stack::retrieve(){
+    // pop from top
+
+    int i;
+    list *p;
+
+    if(!head){
+        std::cout << "List empty.\n";
+        return 0;
+    }
+
+    // remove from start of list
+    i = head->num;        // get value
+    p = head;             // old top
+    head = head->next;    // move top
+    delete p;             // free memory
+
+    return i;
+}
+
+/*
+    Queue: insert rear, remove front
+    Stack: insert front, remove front
+*/
+
+
+// ----- sorted list operations -----
+
+void sorted::store(int i) {
+    list *item;
+    list *p, *p2;
+
+    item = new sorted;  // create new node
+
+    if(!item){
+        std::cout << "Allocation error.\n";
+        exit(1);
+    }
+
+    item->num = i;  // store value in node
+
+    // search correct position for ascending order
+    p = head;
+    p2 = NULL;
+    // insert in middle or beginning
+    while(p){
+        // found larger value -> insert before it
+        if(p->num > i) {
+            item->next = p;     // link previous node if not first node
+            if(p2) p2->next = item;     // not 1st element
+            if(p==head) head = item;    // update head if inserted at front
+            break;
+        }
+        // move to next node
+        p2 = p;
+        p = p->next;
+    }
+
+
+    // insert at end if no larger element found
+    if(!p) {
+        if(tail) tail->next = item;
+        tail = item;
+        item->next = NULL;
+    }
+
+    if(!head) head = item;  // first element in list
+}
+
+
+int sorted::retrieve() {
+    int i;
+    list *p;
+
+    // check for empty list
+    if(!head) {
+        std::cout << " List empty .\n";
+        return 0;
+    }
+
+    // remove from start of list, i.e. remove first node (smallest value)
+    i = head->num;
+    p = head;
+    head = head->next;
+    delete p;   // free old node
+    return i;
+}
+
+
+int main(){
+    list *p;      // base-class pointer
+
+    // Queue demo
+    queue q_ob;
+    p = &q_ob;
+
+    p->store(1);
+    p->store(2);
+    p->store(3);
+
+    std::cout << "Queue: ";
+
+    std::cout << p->retrieve();
+    std::cout << p->retrieve();
+    std::cout << p->retrieve();
+
+    std::cout << '\n';
+
+    // Stack demo
+    stack s_ob;
+    p = &s_ob;
+
+    p->store(1);
+    p->store(2);
+    p->store(3);
+
+    std::cout << "Stack: ";
+
+    std::cout << p->retrieve();
+    std::cout << p->retrieve();
+    std::cout << p->retrieve();
+
+    std::cout << '\n';
+
+    // sorted list demo
+    sorted sorted_ob;
+    p = &sorted_ob;
+
+    p->store(4);
+    p->store(1);
+    p->store(3);
+    p->store(9);
+    p-> store (5);
+
+    std::cout << "Sorted : ";
+    std::cout << p->retrieve();
+    std::cout << p->retrieve();
+    std::cout << p->retrieve();
+    std::cout << p->retrieve();
+    std::cout << p->retrieve();
+    std::cout << '\n';
+
+    return 0;
+}
+
