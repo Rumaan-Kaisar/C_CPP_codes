@@ -651,3 +651,316 @@ int main(){
     return 0;
 }
 
+
+
+/*  
+
+first program, the class hierarchy is:
+
+          list
+       (Abstract)
+            |
+     -----------------
+     |       |       |
+   queue   stack   sorted
+  (Concrete)(Concrete)(Concrete)
+
+  - list – Abstract base class containing common linked-list members (head, tail, next, num) and pure virtual functions (store() and retrieve()).
+- queue – Derived class implementing FIFO operations.
+- stack – Derived class implementing LIFO operations.
+- sorted – Derived class implementing ascending-order insertion and retrieval.
+
+In our new program, we simply replaced list with DataStruct and kept only two derived classes: Stack and Queue.
+
+New class hierarchy:
+
+       DataStruct
+       (Abstract)
+           |
+      -------------
+      |           |
+    Stack        Queue
+  (Concrete)   (Concrete)
+
+  - DataStruct replaces list and provides the common linked-list members (head, tail, next, num).
+- Stack and Queue inherit from DataStruct.
+- DataStructFactory() creates either a Stack or Queue object.
+So, there is no separate list class in the new program.
+
+
+
+*/
+
+
+#include <iostream>
+#include <cstdlib>
+
+class DataStruct {
+    public:
+        DataStruct *head;     // first node
+        DataStruct *tail;     // last node
+        DataStruct *next;     // next node
+
+        int num;              // stored value
+
+        DataStruct() { head = tail = next = NULL; }
+
+        // pure virtual functions
+        virtual void store(int i) = 0;
+        virtual int retrieve() = 0;
+
+        virtual ~DataStruct() { }  // virtual destructor
+};
+
+
+// Stack class
+class Stack : public DataStruct {
+    public:
+        void store(int i);
+        int retrieve();
+};
+
+
+// Queue class
+class Queue : public DataStruct {
+    public:
+        void store(int i);
+        int retrieve();
+};
+
+
+// ----- Stack operations -----
+
+void Stack::store(int i) {
+    // push at top (LIFO)
+
+    DataStruct *item;       // new node
+    item = new Stack;
+
+    if(!item) {
+        std::cout << "Allocation error.\n";
+        exit(1);
+    }
+
+    item->num = i;          // save value
+
+    // put on front of list for stack-like operation
+    if(head) item->next = head;
+    head = item;
+
+    if(!tail) tail = head;  // first node
+}
+
+
+int Stack::retrieve() {
+    // pop from top
+
+    int i;
+    DataStruct *p;
+
+    if(!head) {
+        std::cout << "List empty.\n";
+        return 0;
+    }
+
+    // remove from start of list
+    i = head->num;
+    p = head;
+    head = head->next;
+
+    if(!head) tail = NULL;  // update tail if list becomes empty
+
+    delete p;
+
+    return i;
+}
+
+
+// ----- Queue operations -----
+
+void Queue::store(int i) {
+    // insert at rear (FIFO)
+
+    DataStruct *item;       // new node
+    item = new Queue;
+
+    if(!item) {
+        std::cout << "Allocation error.\n";
+        exit(1);
+    }
+
+    item->num = i;          // save value
+
+    // put on end of list
+    if(tail) tail->next = item;
+    tail = item;
+    item->next = NULL;
+
+    if(!head) head = tail;  // first node
+}
+
+
+int Queue::retrieve() {
+    // remove from front
+
+    int i;
+    DataStruct *p;
+
+    if(!head) {
+        std::cout << "List empty.\n";
+        return 0;
+    }
+
+    // remove from start of list
+    i = head->num;
+    p = head;
+    head = head->next;
+
+    if(!head) tail = NULL;  // update tail if list becomes empty
+
+    delete p;
+
+    return i;
+}
+
+
+/*
+    Stack: insert front, remove front
+    Queue: insert rear, remove front
+*/
+
+
+// ----- Factory function -----
+
+DataStruct * DataStructFactory(char what) {
+
+    if(what == 's')
+        return new Stack;       // create Stack object
+
+    else if(what == 'q')
+        return new Queue;       // create Queue object
+
+    else
+        return NULL;            // invalid character
+}
+
+
+// ----- Main function -----
+
+int main() {
+    DataStruct *p;      // base-class pointer
+
+    // Stack demo
+    p = DataStructFactory('s');
+
+    if(p) {
+        p->store(1);
+        p->store(2);
+        p->store(3);
+
+        std::cout << "Stack: ";
+
+        std::cout << p->retrieve();
+        std::cout << p->retrieve();
+        std::cout << p->retrieve();
+
+        std::cout << '\n';
+
+        delete p;       // free Stack object
+    }
+
+
+    // Queue demo
+    p = DataStructFactory('q');
+
+    if(p) {
+        p->store(1);
+        p->store(2);
+        p->store(3);
+
+        std::cout << "Queue: ";
+
+        std::cout << p->retrieve();
+        std::cout << p->retrieve();
+        std::cout << p->retrieve();
+
+        std::cout << '\n';
+
+        delete p;       // free Queue object
+    }
+
+    return 0;
+}
+
+
+Changes made from the original program
+1. list renamed to DataStruct: This is now the abstract base class.
+2. queue and stack renamed to Queue and Stack: These are the two concrete subclasses.
+3. Added DataStructFactory(char what): Creates a Stack for 's' and a Queue for 'q'.
+4. Changed object creation in main(): Instead of directly creating objects, we use the factory function.
+5. Added virtual ~DataStruct(): Ensures proper destruction through the base-class pointer.
+6. Updated tail in retrieve functions: Sets it to NULL when the last node is removed.
+
+The most important concept demonstrated here is that a base-class pointer (DataStruct *p) can point to either a Stack or Queue object, 
+and virtual functions ensure that the correct implementation of store() and retrieve() is called.
+
+
+
+/*  Yes! `DataStructFactory()`**&#x20;is conceptually very similar to&#x20;**`generator()`**&#x20;in your second program "Shape".** 
+Both are factory functions that create objects of derived classes and return pointers to them using an abstract base-class pointer.
+
+### **Comparison**
+
+| `generator()`                                 | `DataStructFactory()`         |
+| --------------------------------------------- | ----------------------------- |
+| Returns `Shape *`                             | Returns `DataStruct *`        |
+| Creates `Line`, `Rectangle`, `Triangle`, etc. | Creates `Stack` or `Queue`    |
+| Uses `rand()` to select a class               | Uses `what` to select a class |
+| Returns a base-class pointer                  | Returns a base-class pointer  |
+
+### **The main similarity**
+
+Your second program:
+
+```
+Shape * generator() {
+    switch(rand()%4) {
+        case 0: return new Line;
+        case 1: return new Rectangle;
+        case 2: return new Triangle;
+        case 3: return new NullShape;
+    }
+    return NULL;
+}
+```
+
+Our new program:
+
+```
+DataStruct * DataStructFactory(char what) {
+
+    if(what == 's')
+        return new Stack;
+
+    else if(what == 'q')
+        return new Queue;
+
+    else
+        return NULL;
+}
+```
+
+### **How they work**
+
+1. The factory function receives information about which object to create.
+2. It creates an object of the appropriate derived class using `new`.
+3. It returns the object's address through a base-class pointer.
+4. The calling program uses that pointer to access the derived class's overridden virtual functions.
+
+**The main difference:** `generator()` selects an object randomly, whereas `DataStructFactory()` selects an object according to the character supplied by the user/program.
+
+Both demonstrate **factory functions and runtime polymorphism in C++**.
+
+
+
+*/
