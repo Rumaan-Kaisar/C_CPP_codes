@@ -355,18 +355,18 @@ exercises.
 
 4. Given this fragment, show how to determine whether p points to an object of Base or an
 object of Derived.
-class Base
-{
-virtual void f() {}
+
+class Base {
+    virtual void f() {}
 };
-class Derived : public Base
-{
+
+class Derived : public Base {
 };
-int main ()
-{
-Base *p, b_ob ;
-Derived d_ob ;
-// ...
+
+int main() {
+    Base *p, b_ob;
+    Derived d_ob;
+    // ...
 
 
 
