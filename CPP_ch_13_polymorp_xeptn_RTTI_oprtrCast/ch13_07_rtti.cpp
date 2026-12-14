@@ -823,3 +823,15 @@ int main() {
 
 
 
+
+/* Example 8: What does the "typeid" operator do? Describe.
+                Which header file is required in order to use "typeid"?
+
+            ans:
+                typeid returns information about the data type of a variable or object.
+                It returns a reference to an object of the class "type_info" that contains type information.
+
+                We must include <typeinfo> header that contains type information.
+*/
+
+
