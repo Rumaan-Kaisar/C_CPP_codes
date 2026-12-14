@@ -681,3 +681,32 @@ int main() {
 
 
 
+
+/* Example 8: Along with the standard cast, C++ also has four casting operators. 
+                Describe them and their usage?
+
+            ans:
+                Following are the four casting operators
+
+                dynamic_cast:
+                    Safely converts pointers or references between related polymorphic class types 
+                    dynamic cast Performs a polymorphic cast
+                    (usually used in inheritance).
+
+                reinterpret_cast:
+                    Converts a pointer or reference to a different type without changing the underlying data.
+
+                static_cast:
+                    Performs normal type conversions, such as converting an int to a float or between related class types.
+
+                const_cast:
+                    Adds or removes const or volatile qualifiers from a variable or pointer.
+                    (i.e. removes const-ness)
+
+
+            Note: 
+                dynamic_cast requires a polymorphic class (a class with at least one virtual function) 
+                when used for runtime-checked downcasting.
+*/
+
+
