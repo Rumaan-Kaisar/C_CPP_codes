@@ -354,29 +354,6 @@ the target type or an object ________ from the target type. (Fill in the blank.)
 // compare with below GPT out
 
 
-// Queue class
-class queue : public list {
-    public:
-        void store(int i);
-        int retrieve();
-};
-
-
-// Stack class
-class stack : public list {
-    public:
-        void store(int i);
-        int retrieve();
-};
-
-
-// sorted list class
-class sorted : public list {
-    public:
-        void store(int i);
-        int retrieve();
-};
-
 
 // ----- Queue operations -----
 
