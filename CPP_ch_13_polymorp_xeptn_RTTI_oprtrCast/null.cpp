@@ -100,27 +100,6 @@ int main() {
 
 
 
-// typeid
-/* Example 5: 
-                Explain how can dynamic_cast sometimes be used as an alternative to typeid?
-                What kind of object does the typeid operator return?
-
-            ans:
-                The "dynamic_cast" operator can be used instead of "typeid" when 
-                    we want to determine the validity of a "polymorphic cast".
-
-                    i.e. to check whether an object can be safely converted from one class type to another 
-                    (polymorphic casting). 
-
-                    If the conversion is successful, it means the object is compatible with the target type.
-
-
-                The "typeid" operator returns a reference to a type_info object. 
-                This object contains information about the 
-                    type of the expression or object being examined.
-*/
-
-
 
 // -=-=-=-=-=-=-=-=-    Cumulative Skills Check    -=-=-=-=-=-=-=-=-
 
