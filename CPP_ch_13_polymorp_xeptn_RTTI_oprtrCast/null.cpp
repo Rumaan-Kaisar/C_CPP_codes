@@ -348,23 +348,10 @@ the target type or an object ________ from the target type. (Fill in the blank.)
 
 
 
-#include <iostream>
-#include <cstdlib>
 
-class list{
-    public:
-        list *head;     // first node
-        list *tail;     // last node
-        list *next;     // next node
 
-        int num;        // stored value
-
-        list(){ head = tail = next = NULL; }
-
-        // pure virtual functions
-        virtual void store(int i) = 0;
-        virtual int retrieve() = 0;
-};
+// ----  rev[15-Dec-2026]  ----
+// compare with below GPT out
 
 
 // Queue class
@@ -648,6 +635,7 @@ So, there is no separate list class in the new program.
 #include <iostream>
 #include <cstdlib>
 
+// now we'll use "DataStruct" instead of "list" class
 class DataStruct {
     public:
         DataStruct *head;     // first node
