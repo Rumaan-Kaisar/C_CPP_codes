@@ -355,49 +355,6 @@ the target type or an object ________ from the target type. (Fill in the blank.)
 
 
 
-// ----- Queue operations -----
-
-void queue::store(int i){
-    // insert at rear (FIFO)
-
-    list *item;            // new node
-    item = new queue;
-
-    if(!item){
-        std::cout << "Allocation error.\n";
-        exit(1);
-    }
-
-    item->num = i;         // save value
-
-    // put on end of list
-    if(tail) tail->next = item; // link last node
-    tail = item;                // update rear
-    item->next = NULL;
-
-    if(!head) head = tail;      // first node
-}
-
-
-int queue::retrieve(){
-    // remove from front
-
-    int i;
-    list *p;
-
-    if(!head){
-        std::cout << "List empty.\n";
-        return 0;
-    }
-
-    // remove from start of list
-    i = head->num;        // get value
-    p = head;             // old front
-    head = head->next;    // move front
-    delete p;             // free memory
-
-    return i;
-}
 
 
 // ----- Stack operations -----
@@ -710,8 +667,8 @@ void Queue::store(int i) {
     item->num = i;          // save value
 
     // put on end of list
-    if(tail) tail->next = item;
-    tail = item;
+    if(tail) tail->next = item; // link last node
+    tail = item;                // update rear
     item->next = NULL;
 
     if(!head) head = tail;  // first node
@@ -730,13 +687,13 @@ int Queue::retrieve() {
     }
 
     // remove from start of list
-    i = head->num;
-    p = head;
-    head = head->next;
+    i = head->num;  // get value
+    p = head;       // old front
+    head = head->n  // move front
 
     if(!head) tail = NULL;  // update tail if list becomes empty
 
-    delete p;
+    delete p;       // free memory
 
     return i;
 }
