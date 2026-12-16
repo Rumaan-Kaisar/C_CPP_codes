@@ -406,68 +406,6 @@ int stack::retrieve(){
 */
 
 
-// ----- sorted list operations -----
-
-void sorted::store(int i) {
-    list *item;
-    list *p, *p2;
-
-    item = new sorted;  // create new node
-
-    if(!item){
-        std::cout << "Allocation error.\n";
-        exit(1);
-    }
-
-    item->num = i;  // store value in node
-
-    // search correct position for ascending order
-    p = head;
-    p2 = NULL;
-    // insert in middle or beginning
-    while(p){
-        // found larger value -> insert before it
-        if(p->num > i) {
-            item->next = p;     // link previous node if not first node
-            if(p2) p2->next = item;     // not 1st element
-            if(p==head) head = item;    // update head if inserted at front
-            break;
-        }
-        // move to next node
-        p2 = p;
-        p = p->next;
-    }
-
-
-    // insert at end if no larger element found
-    if(!p) {
-        if(tail) tail->next = item;
-        tail = item;
-        item->next = NULL;
-    }
-
-    if(!head) head = item;  // first element in list
-}
-
-
-int sorted::retrieve() {
-    int i;
-    list *p;
-
-    // check for empty list
-    if(!head) {
-        std::cout << " List empty .\n";
-        return 0;
-    }
-
-    // remove from start of list, i.e. remove first node (smallest value)
-    i = head->num;
-    p = head;
-    head = head->next;
-    delete p;   // free old node
-    return i;
-}
-
 
 int main(){
     list *p;      // base-class pointer
