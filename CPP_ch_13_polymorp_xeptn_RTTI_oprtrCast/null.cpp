@@ -353,24 +353,9 @@ the target type or an object ________ from the target type. (Fill in the blank.)
 // ----  rev[15-Dec-2026]  ----
 // compare with below GPT out
 
-
-
-
-
 // ----- Stack operations -----
 
 void stack::store(int i){
-    // push at top (LIFO)
-
-    list *item;         // new node
-    item = new stack;
-
-    if(!item){
-        std::cout << "Allocation error.\n";
-        exit(1);
-    }
-
-    item->num = i;        // save value
 
     // put on front of list for stack - like operation
     if(head) item->next = head; // link old top
