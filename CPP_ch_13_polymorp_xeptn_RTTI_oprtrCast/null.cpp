@@ -355,29 +355,6 @@ the target type or an object ________ from the target type. (Fill in the blank.)
 
 // ----- Stack operations -----
 
-
-
-
-int stack::retrieve(){
-    
-    
-
-    // remove from start of list
-    i = head->num;        // get value
-    p = head;             // old top
-    head = head->next;    // move top
-    delete p;             // free memory
-
-    return i;
-}
-
-/*
-    Queue: insert rear, remove front
-    Stack: insert front, remove front
-*/
-
-
-
 int main(){
     list *p;      // base-class pointer
 
@@ -548,9 +525,9 @@ int Stack::retrieve() {
     }
 
     // remove from start of list
-    i = head->num;
-    p = head;
-    head = head->next;
+    i = head->num;        // get value
+    p = head;             // old top
+    head = head->next;    // move top
 
     if(!head) tail = NULL;  // update tail if list becomes empty
 
