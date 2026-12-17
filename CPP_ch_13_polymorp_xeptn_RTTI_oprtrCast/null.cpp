@@ -359,15 +359,8 @@ the target type or an object ________ from the target type. (Fill in the blank.)
 
 
 int stack::retrieve(){
-    // pop from top
-
-    int i;
-    list *p;
-
-    if(!head){
-        std::cout << "List empty.\n";
-        return 0;
-    }
+    
+    
 
     // remove from start of list
     i = head->num;        // get value
