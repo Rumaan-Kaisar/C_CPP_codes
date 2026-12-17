@@ -355,14 +355,7 @@ the target type or an object ________ from the target type. (Fill in the blank.)
 
 // ----- Stack operations -----
 
-void stack::store(int i){
 
-    // put on front of list for stack - like operation
-    if(head) item->next = head; // link old top
-    head = item;                // new top
-
-    if(!tail) tail = head;      // first node
-}
 
 
 int stack::retrieve(){
@@ -543,8 +536,8 @@ void Stack::store(int i) {
     item->num = i;          // save value
 
     // put on front of list for stack-like operation
-    if(head) item->next = head;
-    head = item;
+    if(head) item->next = head;     // link old top
+    head = item;    // new top
 
     if(!tail) tail = head;  // first node
 }
