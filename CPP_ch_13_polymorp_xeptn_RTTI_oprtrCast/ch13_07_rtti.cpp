@@ -835,3 +835,85 @@ int main() {
 */
 
 
+
+
+/* Example 9: Complete the program to identify the type of object selected by the user. 
+
+
+                #include <iostream>
+                #include <typeinfo>
+
+                class A {
+                    virtual void f() {}
+                };
+
+                class B : public A {
+                };
+
+
+                int main() {
+                    A *p, a_ob;
+                    B b_ob;
+                    C c_ob;
+                    int i;
+
+                    std::cout << " Enter 0 for A objects , ";
+                    std::cout << "1 for B objects or ";
+                    std::cout << "2 for C objects .\n";
+
+                    std::cin >> i;
+
+                    if(i==1) p = &b_Ob;
+                    else if(i==2) p = & c_ob;
+                    else p = & a_ob;
+
+                    // report type of object selected by user
+
+                    return 0;
+                }
+*/
+
+#include <iostream>
+#include <typeinfo>
+
+class A {
+    virtual void f() {}
+};
+
+class B : public A {
+};
+
+// creating C class
+class C : public B {
+};
+
+
+int main() {
+    A *p, a_ob;
+    B b_ob;
+    C c_ob;
+    int i;
+
+    std::cout << " Enter 0 for A objects , ";
+    std::cout << "1 for B objects or ";
+    std::cout << "2 for C objects .\n";
+
+    std::cin >> i;
+
+    if(i==1) 
+        p = &b_ob;
+    else if(i==2) 
+        p = &c_ob;
+    else 
+        p = &a_ob;
+
+    // report type of object selected by user
+    if( typeid(*p) == typeid(A) ) std::cout << "A object ";
+    if( typeid(*p) == typeid(B) ) std::cout << "B object ";
+    if( typeid(*p) == typeid(C) ) std::cout << "C object ";
+
+    return 0;
+}
+
+
+
