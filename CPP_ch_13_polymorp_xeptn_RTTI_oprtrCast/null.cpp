@@ -146,21 +146,7 @@ int main(){
 
     std::cout << '\n';
 
-    // Stack demo
-    stack s_ob;
-    p = &s_ob;
-
-    p->store(1);
-    p->store(2);
-    p->store(3);
-
-    std::cout << "Stack: ";
-
-    std::cout << p->retrieve();
-    std::cout << p->retrieve();
-    std::cout << p->retrieve();
-
-    std::cout << '\n';
+    
 
     // sorted list demo
     sorted sorted_ob;
