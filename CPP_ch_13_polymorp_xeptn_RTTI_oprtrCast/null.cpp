@@ -128,25 +128,6 @@ the target type or an object ________ from the target type. (Fill in the blank.)
 // ----- Stack operations -----
 
 int main(){
-    list *p;      // base-class pointer
-
-    // Queue demo
-    queue q_ob;
-    p = &q_ob;
-
-    p->store(1);
-    p->store(2);
-    p->store(3);
-
-    std::cout << "Queue: ";
-
-    std::cout << p->retrieve();
-    std::cout << p->retrieve();
-    std::cout << p->retrieve();
-
-    std::cout << '\n';
-
-    
 
     // sorted list demo
     sorted sorted_ob;
