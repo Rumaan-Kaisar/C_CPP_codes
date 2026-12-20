@@ -164,12 +164,10 @@ first program, the class hierarchy is:
    queue   stack   sorted
   (Concrete)(Concrete)(Concrete)
 
-  - list – Abstract base class containing common linked-list members (head, tail, next, num) and pure virtual functions (store() and retrieve()).
-- queue – Derived class implementing FIFO operations.
-- stack – Derived class implementing LIFO operations.
-- sorted – Derived class implementing ascending-order insertion and retrieval.
 
-In our new program, we simply replaced list with DataStruct and kept only two derived classes: Stack and Queue.
+
+In our new program, we simply replaced "list" with "DataStruct" 
+    and kept only two derived classes: Stack and Queue.
 
 New class hierarchy:
 
@@ -181,10 +179,7 @@ New class hierarchy:
     Stack        Queue
   (Concrete)   (Concrete)
 
-  - DataStruct replaces list and provides the common linked-list members (head, tail, next, num).
-- Stack and Queue inherit from DataStruct.
-- DataStructFactory() creates either a Stack or Queue object.
-So, there is no separate list class in the new program.
+
 
 
 
@@ -401,12 +396,15 @@ Changes made from the original program
 5. Added virtual ~DataStruct(): Ensures proper destruction through the base-class pointer.
 6. Updated tail in retrieve functions: Sets it to NULL when the last node is removed.
 
-The most important concept demonstrated here is that a base-class pointer (DataStruct *p) can point to either a Stack or Queue object, 
-and virtual functions ensure that the correct implementation of store() and retrieve() is called.
+The most important concept demonstrated here is that a base-class pointer (DataStruct *p) 
+can point to either a Stack or Queue object, and 
+virtual functions ensure that the correct implementation of store() and retrieve() is called.
 
 
 
-/*  Yes! `DataStructFactory()`**&#x20;is conceptually very similar to&#x20;**`generator()`**&#x20;in your second program "Shape".** 
+/*  
+
+DataStructFactory() is conceptually very similar to generator() in our previous program "Shape".
 Both are factory functions that create objects of derived classes and return pointers to them using an abstract base-class pointer.
 
 ### **Comparison**
@@ -417,6 +415,8 @@ Both are factory functions that create objects of derived classes and return poi
 | Creates `Line`, `Rectangle`, `Triangle`, etc. | Creates `Stack` or `Queue`    |
 | Uses `rand()` to select a class               | Uses `what` to select a class |
 | Returns a base-class pointer                  | Returns a base-class pointer  |
+
+
 
 ### **The main similarity**
 
@@ -459,7 +459,7 @@ DataStruct * DataStructFactory(char what) {
 
 **The main difference:** `generator()` selects an object randomly, whereas `DataStructFactory()` selects an object according to the character supplied by the user/program.
 
-Both demonstrate **factory functions and runtime polymorphism in C++**.
+Both demonstrate "factory functions" and "runtime polymorphism" in C++.
 
 
 
