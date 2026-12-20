@@ -38,6 +38,9 @@ DataStruct * DataStructFactory ( char what );
 Have DataStructFactory() create a stack if what is s and a queue if what is q. Return
 a pointer to the object created. Demonstrate that your factory function works.
 
+
+Use "Example 4 from ch13_03_polymorphism.cpp" and "Shape program above (Example 4, ch13_07_rtti.cpp)"
+
 */
 
 
@@ -122,39 +125,13 @@ the target type or an object ________ from the target type. (Fill in the blank.)
 
 
 
-// ----  rev[15-Dec-2026]  ----
-// compare with below GPT out
 
-// ----- Stack operations -----
-
-int main(){
-
-    // sorted list demo
-    sorted sorted_ob;
-    p = &sorted_ob;
-
-    p->store(4);
-    p->store(1);
-    p->store(3);
-    p->store(9);
-    p-> store (5);
-
-    std::cout << "Sorted : ";
-    std::cout << p->retrieve();
-    std::cout << p->retrieve();
-    std::cout << p->retrieve();
-    std::cout << p->retrieve();
-    std::cout << p->retrieve();
-    std::cout << '\n';
-
-    return 0;
-}
 
 
 
 /*  
 
-first program, the class hierarchy is:
+Example 4 in ch13_03_polymorphism.cpp, the class hierarchy is:
 
           list
        (Abstract)
