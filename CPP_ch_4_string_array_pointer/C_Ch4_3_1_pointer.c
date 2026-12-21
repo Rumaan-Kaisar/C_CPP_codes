@@ -120,7 +120,13 @@
     Null pointer: pointer that contains a null value (zero) is assumed to be unused and pointing at nothing.  
         Although compiler admits a null pointer, usually with disastrous results.
 
-        
+
+    --------|  Pointer declaration  |--------
+    There are three ways to declare pointer variables, but the first way is preferred:
+
+        string* mystring; // Preferred
+        string *mystring;
+        string * mystring;        
 */
 
 
