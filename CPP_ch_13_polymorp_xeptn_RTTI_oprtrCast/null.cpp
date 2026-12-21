@@ -102,66 +102,47 @@ the target type or an object ________ from the target type. (Fill in the blank.)
 6. Can a dynamic cast cast away const-ness?
 
 6. No.
- */
 
 
+/*  Example 3: Create a class hierarchy that has at its top an abstract class called DataStruct. 
+                Then create two concrete subclasses to implement stack and queue. 
+                Create a function called DataStructFactory() that has this prototype.
+
+                    DataStruct * DataStructFactory( char what );
+
+                Have DataStructFactory() create- 
+                    a stack if "what" is "s" and 
+                    a queue if "what" is "q". 
+    
+                Return a pointer to the object created. 
+    
+                
+                Use "Example 4 from ch13_03_polymorphism.cpp" and "Shape program above (Example 4, ch13_07_rtti.cpp)"
 
 
+                Example 4 in ch13_03_polymorphism.cpp, the class hierarchy is:
+
+                        list
+                    (Abstract)
+                            |
+                    -----------------
+                    |       |       |
+                queue   stack   sorted
+                (Concrete)(Concrete)(Concrete)
 
 
+                In our new program, we simply replaced "list" with "DataStruct" 
+                    and kept only two derived classes: Stack and Queue.
 
+                New class hierarchy:
 
-
-
-
-/*  
-
-/* 
-
-Example 3: Create a class hierarchy that has at its top an abstract class called DataStruct. 
-Then create two concrete subclasses to implement stack and queue. 
-Create a function called DataStructFactory() that has this prototype.
-DataStruct * DataStructFactory ( char what );
-
-Have DataStructFactory() create a stack if what is s and a queue if what is q. Return
-a pointer to the object created. Demonstrate that your factory function works.
-
-
-Use "Example 4 from ch13_03_polymorphism.cpp" and "Shape program above (Example 4, ch13_07_rtti.cpp)"
-
-*/
-
-
-
-Example 4 in ch13_03_polymorphism.cpp, the class hierarchy is:
-
-          list
-       (Abstract)
-            |
-     -----------------
-     |       |       |
-   queue   stack   sorted
-  (Concrete)(Concrete)(Concrete)
-
-
-
-In our new program, we simply replaced "list" with "DataStruct" 
-    and kept only two derived classes: Stack and Queue.
-
-New class hierarchy:
-
-       DataStruct
-       (Abstract)
-           |
-      -------------
-      |           |
-    Stack        Queue
-  (Concrete)   (Concrete)
-
-
-
-
-
+                    DataStruct
+                    (Abstract)
+                        |
+                    -------------
+                    |           |
+                    Stack        Queue
+                (Concrete)   (Concrete)
 */
 
 
@@ -367,9 +348,12 @@ int main() {
 }
 
 
+/*  
+
+
 Changes made from the original program
-1. list renamed to DataStruct: This is now the abstract base class.
-2. queue and stack renamed to Queue and Stack: These are the two concrete subclasses.
+1. list renamed to DataStruct
+2. queue and stack renamed to Queue and Stack
 3. Added DataStructFactory(char what): Creates a Stack for 's' and a Queue for 'q'.
 4. Changed object creation in main(): Instead of directly creating objects, we use the factory function.
 5. Added virtual ~DataStruct(): Ensures proper destruction through the base-class pointer.
@@ -381,7 +365,6 @@ virtual functions ensure that the correct implementation of store() and retrieve
 
 
 
-/*  
 
 DataStructFactory() is conceptually very similar to generator() in our previous program "Shape".
 Both are factory functions that create objects of derived classes and return pointers to them using an abstract base-class pointer.
