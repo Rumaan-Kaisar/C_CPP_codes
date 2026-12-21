@@ -28,21 +28,6 @@
 
 // ----  rev[18-Dec-2026]  ----
 
-/* ----  Try with GPT  ----
-
-3. Special Challenge: On your own, create a class hierarchy that has at its top an abstract
-class called DataStruct. Create two concrete subclasses. Have one implement a stack, the
-other a queue. Create a function called DataStructFactory() that has this prototype.
-DataStruct * DataStructFactory ( char what );
-
-Have DataStructFactory() create a stack if what is s and a queue if what is q. Return
-a pointer to the object created. Demonstrate that your factory function works.
-
-
-Use "Example 4 from ch13_03_polymorphism.cpp" and "Shape program above (Example 4, ch13_07_rtti.cpp)"
-
-*/
-
 
 
 
@@ -130,6 +115,23 @@ the target type or an object ________ from the target type. (Fill in the blank.)
 
 
 /*  
+
+/* 
+
+Example 3: Create a class hierarchy that has at its top an abstract class called DataStruct. 
+Then create two concrete subclasses to implement stack and queue. 
+Create a function called DataStructFactory() that has this prototype.
+DataStruct * DataStructFactory ( char what );
+
+Have DataStructFactory() create a stack if what is s and a queue if what is q. Return
+a pointer to the object created. Demonstrate that your factory function works.
+
+
+Use "Example 4 from ch13_03_polymorphism.cpp" and "Shape program above (Example 4, ch13_07_rtti.cpp)"
+
+*/
+
+
 
 Example 4 in ch13_03_polymorphism.cpp, the class hierarchy is:
 
