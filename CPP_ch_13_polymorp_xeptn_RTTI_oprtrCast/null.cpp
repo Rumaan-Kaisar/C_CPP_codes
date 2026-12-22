@@ -348,23 +348,21 @@ int main() {
 }
 
 
-/*  
+/*  --------  Changes made from the original program  --------
 
+    * "list" renamed to "DataStruct"
+    * "queue" and "stack" renamed to "Queue" and "Stack"
+    * Added DataStructFactory(char what): 
+        DataStructFactory() is conceptually very similar to generator() in our previous program "Shape".
+        Creates a Stack for 's' and a Queue for 'q'.
+        It changed object creation in main(): Instead of directly creating objects, we use the factory function.
 
-Changes made from the original program
-* "list" renamed to "DataStruct"
-* "queue" and "stack" renamed to "Queue" and "Stack"
-* Added DataStructFactory(char what): 
-    DataStructFactory() is conceptually very similar to generator() in our previous program "Shape".
-    Creates a Stack for 's' and a Queue for 'q'.
-    It changed object creation in main(): Instead of directly creating objects, we use the factory function.
+    * Added virtual ~DataStruct(): Ensures proper destruction through the base-class pointer.
+    * Updated tail in retrieve functions: Sets it to NULL when the last node is removed.
 
-* Added virtual ~DataStruct(): Ensures proper destruction through the base-class pointer.
-* Updated tail in retrieve functions: Sets it to NULL when the last node is removed.
-
-The most important concept demonstrated here is that a base-class pointer (DataStruct *p) 
-can point to either a "Stack" or "Queue" object, and 
-virtual functions ensure that the correct implementation of store() and retrieve() is called.
+    The most important concept demonstrated here is that a base-class pointer (DataStruct *p) 
+    can point to either a "Stack" or "Queue" object, and 
+    virtual functions ensure that the correct implementation of store() and retrieve() is called.
 
 
 
