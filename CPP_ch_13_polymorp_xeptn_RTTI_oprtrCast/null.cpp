@@ -352,39 +352,46 @@ int main() {
 
 
 Changes made from the original program
-1. list renamed to DataStruct
-2. queue and stack renamed to Queue and Stack
-3. Added DataStructFactory(char what): Creates a Stack for 's' and a Queue for 'q'.
-4. Changed object creation in main(): Instead of directly creating objects, we use the factory function.
-5. Added virtual ~DataStruct(): Ensures proper destruction through the base-class pointer.
-6. Updated tail in retrieve functions: Sets it to NULL when the last node is removed.
+* "list" renamed to "DataStruct"
+* "queue" and "stack" renamed to "Queue" and "Stack"
+* Added DataStructFactory(char what): 
+    DataStructFactory() is conceptually very similar to generator() in our previous program "Shape".
+    Creates a Stack for 's' and a Queue for 'q'.
+    It changed object creation in main(): Instead of directly creating objects, we use the factory function.
+
+* Added virtual ~DataStruct(): Ensures proper destruction through the base-class pointer.
+* Updated tail in retrieve functions: Sets it to NULL when the last node is removed.
 
 The most important concept demonstrated here is that a base-class pointer (DataStruct *p) 
-can point to either a Stack or Queue object, and 
+can point to either a "Stack" or "Queue" object, and 
 virtual functions ensure that the correct implementation of store() and retrieve() is called.
 
 
 
 
-DataStructFactory() is conceptually very similar to generator() in our previous program "Shape".
-Both are factory functions that create objects of derived classes and return pointers to them using an abstract base-class pointer.
 
-### **Comparison**
+Both demonstrate "factory functions" and "runtime polymorphism" in C++.
 
-| `generator()`                                 | `DataStructFactory()`         |
+
+| generator()                                   | DataStructFactory()           |
 | --------------------------------------------- | ----------------------------- |
-| Returns `Shape *`                             | Returns `DataStruct *`        |
-| Creates `Line`, `Rectangle`, `Triangle`, etc. | Creates `Stack` or `Queue`    |
-| Uses `rand()` to select a class               | Uses `what` to select a class |
+| Returns Shape *                               | Returns DataStruct *          |
+| Creates Line, Rectangle, Triangle, etc.       | Creates Stack or Queue        |
+| Uses rand() to select a class                 | Uses what to select a class   |
 | Returns a base-class pointer                  | Returns a base-class pointer  |
 
 
 
-### **The main similarity**
+The main difference:
+    generator() selects an object randomly, whereas 
+    DataStructFactory() selects an object according to the character supplied by the user/program.
 
-Your second program:
 
-```
+
+
+
+// factory function used in "Shape"
+
 Shape * generator() {
     switch(rand()%4) {
         case 0: return new Line;
@@ -394,11 +401,10 @@ Shape * generator() {
     }
     return NULL;
 }
-```
 
-Our new program:
 
-```
+// factory function used in "DataStruct"
+
 DataStruct * DataStructFactory(char what) {
 
     if(what == 's')
@@ -410,18 +416,18 @@ DataStruct * DataStructFactory(char what) {
     else
         return NULL;
 }
-```
+
 
 ### **How they work**
 
 1. The factory function receives information about which object to create.
-2. It creates an object of the appropriate derived class using `new`.
+2. It creates an object of the appropriate derived class using new.
 3. It returns the object's address through a base-class pointer.
 4. The calling program uses that pointer to access the derived class's overridden virtual functions.
 
-**The main difference:** `generator()` selects an object randomly, whereas `DataStructFactory()` selects an object according to the character supplied by the user/program.
+**
 
-Both demonstrate "factory functions" and "runtime polymorphism" in C++.
+
 
 
 
