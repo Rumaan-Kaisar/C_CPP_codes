@@ -366,23 +366,20 @@ int main() {
 
 
 
+    --------  factory function used in "Shape" and "DataStruct"  --------
 
+    Both demonstrate "factory functions" and "runtime polymorphism" in C++.
 
-Both demonstrate "factory functions" and "runtime polymorphism" in C++.
+    | generator()                                   | DataStructFactory()           |
+    | --------------------------------------------- | ----------------------------- |
+    | Returns Shape *                               | Returns DataStruct *          |
+    | Creates Line, Rectangle, Triangle, etc.       | Creates Stack or Queue        |
+    | Uses rand() to select a class                 | Uses what to select a class   |
+    | Returns a base-class pointer                  | Returns a base-class pointer  |
 
-
-| generator()                                   | DataStructFactory()           |
-| --------------------------------------------- | ----------------------------- |
-| Returns Shape *                               | Returns DataStruct *          |
-| Creates Line, Rectangle, Triangle, etc.       | Creates Stack or Queue        |
-| Uses rand() to select a class                 | Uses what to select a class   |
-| Returns a base-class pointer                  | Returns a base-class pointer  |
-
-
-
-The main difference:
-    generator() selects an object randomly, whereas 
-    DataStructFactory() selects an object according to the character supplied by the user/program.
+    The main difference:
+        generator() selects an object randomly, whereas 
+        DataStructFactory() selects an object according to the character supplied by the user/program.
 
 
 
