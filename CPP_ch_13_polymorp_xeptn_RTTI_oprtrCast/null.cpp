@@ -26,7 +26,7 @@
 // -=-=-=-=-=-=-=-=-    Cumulative Skills Check    -=-=-=-=-=-=-=-=-
 
 
-// ----  rev[18-Dec-2026]  ----
+
 
 
 
@@ -103,6 +103,10 @@ the target type or an object ________ from the target type. (Fill in the blank.)
 
 6. No.
 
+
+
+
+// ----  rev[22-Dec-2026]  ----
 
 /*  Example 3: Create a class hierarchy that has at its top an abstract class called DataStruct. 
                 Then create two concrete subclasses to implement stack and queue. 
@@ -368,6 +372,34 @@ int main() {
 
     --------  factory function used in "Shape" and "DataStruct"  --------
 
+    // factory function used in "Shape"
+
+    Shape * generator() {
+        switch(rand()%4) {
+            case 0: return new Line;
+            case 1: return new Rectangle;
+            case 2: return new Triangle;
+            case 3: return new NullShape;
+        }
+        return NULL;
+    }
+
+
+    // factory function used in "DataStruct"
+
+    DataStruct * DataStructFactory(char what) {
+
+        if(what == 's')
+            return new Stack;
+
+        else if(what == 'q')
+            return new Queue;
+
+        else
+            return NULL;
+    }
+
+
     Both demonstrate "factory functions" and "runtime polymorphism" in C++.
 
     | generator()                                   | DataStructFactory()           |
@@ -377,53 +409,9 @@ int main() {
     | Uses rand() to select a class                 | Uses what to select a class   |
     | Returns a base-class pointer                  | Returns a base-class pointer  |
 
+
     The main difference:
         generator() selects an object randomly, whereas 
         DataStructFactory() selects an object according to the character supplied by the user/program.
-
-
-
-
-
-// factory function used in "Shape"
-
-Shape * generator() {
-    switch(rand()%4) {
-        case 0: return new Line;
-        case 1: return new Rectangle;
-        case 2: return new Triangle;
-        case 3: return new NullShape;
-    }
-    return NULL;
-}
-
-
-// factory function used in "DataStruct"
-
-DataStruct * DataStructFactory(char what) {
-
-    if(what == 's')
-        return new Stack;
-
-    else if(what == 'q')
-        return new Queue;
-
-    else
-        return NULL;
-}
-
-
-### **How they work**
-
-1. The factory function receives information about which object to create.
-2. It creates an object of the appropriate derived class using new.
-3. It returns the object's address through a base-class pointer.
-4. The calling program uses that pointer to access the derived class's overridden virtual functions.
-
-**
-
-
-
-
 
 */
