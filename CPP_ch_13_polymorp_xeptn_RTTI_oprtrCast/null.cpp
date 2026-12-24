@@ -12,25 +12,7 @@
 // -=-=-=-=-=-=-=-    Review Skills Check    -=-=-=-=-=-=-=-
 
 
-
-
-
-// -=-=-=-=-=-=-    Mastery Skills Check    -=-=-=-=-=-=-
-
-
-
-
-
-
-
-// -=-=-=-=-=-=-=-=-    Cumulative Skills Check    -=-=-=-=-=-=-=-=-
-
-
-
-
-
-
-
+// ----  rev[24-Dec-2026]  ----
 
 // -=-=-=-=-=-=-=-    Review Skills Check    -=-=-=-=-=-=-=-
 
@@ -54,12 +36,8 @@ const cast Casts away const-ness
 
 2. type info is a class that encapsulates information about a data type. A reference to a
 type info object is returned by the typeid operator.
-*/
 
-
-
-
-/* 3. What operator determines the type of an object?
+3. What operator determines the type of an object?
 3. typeid.
 */
 
@@ -93,20 +71,10 @@ cout << "p points to a Base object \n";
 
 
 
-/* 
-Example 1:
-                Can a dynamic cast cast away const-ness?
-
-            ans: No.
-
-                Fill in the blank:
-                A dynamic cast succeeds only if the object being cast is-
-                    a pointer to either an object of the target type or 
-                    an object ________ from the target type.
-
-            ans: "derived."
 
 
 
 
-// ----  rev[22-Dec-2026]  ----
+
+
+
