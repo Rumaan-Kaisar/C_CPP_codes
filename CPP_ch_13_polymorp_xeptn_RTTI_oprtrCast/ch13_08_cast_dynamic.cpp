@@ -732,3 +732,19 @@ int main() {
 */
 
 
+
+
+/* Example 10:
+                Can a dynamic cast cast away const-ness?
+
+            ans: No.
+
+                Fill in the blank:
+                A dynamic cast succeeds only if the object being cast is-
+                    a pointer to either an object of the target type or 
+                    an object ________ from the target type.
+
+            ans: "derived." 
+*/
+
+
