@@ -93,15 +93,18 @@ cout << "p points to a Base object \n";
 
 
 
-/* 5. A dynamic cast succeeds only if the object being cast is a pointer to either an object of
-the target type or an object ________ from the target type. (Fill in the blank.)
+/* 5. 
+Fill in the blank:
+A dynamic cast succeeds only if the object being cast is-
+    a pointer to either an object of the target type or 
+    an object ________ from the target type.
 
-5. The missing word is "derived."
+ans: "derived."
 
+Example 1:
+                Can a dynamic cast cast away const-ness?
 
-6. Can a dynamic cast cast away const-ness?
-
-6. No.
+            ans: No.
 
 
 
