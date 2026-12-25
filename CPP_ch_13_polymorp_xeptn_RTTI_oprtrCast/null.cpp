@@ -32,13 +32,17 @@ const cast Casts away const-ness
 
 
 
-/* 2. What is type info?
+/* Example 2:   What is type_info?
+                What operator determines the type of an object?
 
-2. type info is a class that encapsulates information about a data type. A reference to a
+ans:
+type_info is a "class" that "encapsulates information" about a data type.
+ A reference to a
 type info object is returned by the typeid operator.
 
-3. What operator determines the type of an object?
-3. typeid.
+
+"typeid" determines the type of the object
+
 */
 
 
