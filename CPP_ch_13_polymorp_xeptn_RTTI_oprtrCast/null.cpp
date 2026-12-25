@@ -32,16 +32,6 @@ const cast Casts away const-ness
 
 
 
-/* Example 2:   What is type_info?
-                What operator determines the type of an object?
-
-            ans:
-                "typeid" operator determines the type of the object
-                Where type_info is a "class" that "encapsulates information" about a data type.
-                A reference to a "type_info object" is returned by the "typeid" operator.
-*/
-
-
 
 
 /* 4. Given this fragment, show how to determine whether p points to an object of Base or an
