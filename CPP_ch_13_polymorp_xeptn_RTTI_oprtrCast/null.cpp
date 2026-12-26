@@ -20,16 +20,6 @@ Before proceeding, you should be able to correctly answer the following question
 exercises.
 
 
-/* 1. What are the casting operators and what do they do?
-
-1. In addition to the C-like cast, the casting operators are
-Operator Purpose
-dynamic cast Performs a polymorphic cast
-reinterpret cast Converts one type of pointer into another
-static cast Performs a "normal" cast
-const cast Casts away const-ness
-*/
-
 
 
 
