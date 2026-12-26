@@ -704,6 +704,16 @@ int main() {
                     (i.e. removes const-ness)
 
 
+				--------------------------------------------------------------
+				| Operator           | Purpose
+				--------------------------------------------------------------
+				| dynamic_cast       | Performs a polymorphic cast
+				| reinterpret_cast   | Converts one type of pointer into another
+				| static_cast        | Performs a "normal" cast
+				| const_cast         | Casts away const-ness
+				--------------------------------------------------------------
+
+
             Note: 
                 dynamic_cast requires a polymorphic class (a class with at least one virtual function) 
                 when used for runtime-checked downcasting.
