@@ -24,28 +24,39 @@ exercises.
 
 
 
-/* 4. Given this fragment, show how to determine whether p points to an object of Base or an
-object of Derived.
+/* Example 1: consider following fragment, show how to determine whether-
+                "p" points to an object of "Base" or an object of "Derived".
 
-class Base {
-    virtual void f() {}
-};
+                        class Base {
+                            virtual void f() {}
+                        };
 
-class Derived : public Base {
-};
+                        class Derived : public Base {
+                        };
 
-int main() {
-    Base *p, b_ob;
-    Derived d_ob;
-    // ...
+                        int main() {
+                            Base *p, b_ob;
+                            Derived d_ob;
+                            // ...
 
+                            return 0;
+                        }
 
-
+// solution
 4. if( typeid ( Derived ) == typeid (*p))
 cout << "p points to derived object \n";
 else
 cout << "p points to a Base object \n";
- */
+ 
+ 
+ 
+ 
+ 
+ 
+*/
+
+
+
 
 
 
