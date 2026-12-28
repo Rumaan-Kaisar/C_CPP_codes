@@ -41,20 +41,6 @@ exercises.
 
                             return 0;
                         }
-
-
-
-
-
-ans:
-
-
-4. if( typeid ( Derived ) == typeid (*p))
-cout << "p points to derived object \n";
-else
-cout << "p points to a Base object \n";
- 
- 
 */
 
 #include <iostream>
