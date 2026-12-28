@@ -59,6 +59,8 @@ int main() {
     Derived d_ob;   // d_ob is an actual Derived object.
 
     // ...
+    // p = &b_ob;   // p points to a Base object.
+    p = &d_ob;  // p points to a Derived object.
 
     // Solution:
     if (typeid(Derived) == typeid(*p))
@@ -74,32 +76,22 @@ int main() {
     return 0;
 }
 
+// The comparison checks the actual object type, not merely the pointer type.
 
 
 /*  
 
-Here is your code with inline comments explaining each step:
+Notes:
 
-```cpp
+typeid() is an RTTI operator in C++.
 
-```
+The "Base" class must be polymorphic (have at least one virtual function) for 
+`typeid(*p)` to identify the actual derived object's type at runtime.
+3. For this example, `p` must point to a valid object, such as `b_ob` or `d_ob`. 
+An uninitialized or null pointer should not be dereferenced.
 
-**Important notes:**
-
-1. `typeid()` is an RTTI (Run-Time Type Information) operator in C++.
-2. The `Base` class must be polymorphic (have at least one virtual function) for `typeid(*p)` to identify the actual derived object's type at runtime.
-3. For this example, `p` must point to a valid object, such as `b_ob` or `d_ob`. An uninitialized or null pointer should not be dereferenced.
-4. `typeid(*p)` returns the dynamic type of the object, whereas `typeid(p)` would return the pointer's static type (`Base*`).
-
-**Example assignments:**
-
-```cpp
-p = &b_ob;  // p points to a Base object.
-p = &d_ob;  // p points to a Derived object.
-```
-
-The comparison checks the actual object type, not merely the pointer type.
-
+4. `typeid(*p)` returns the dynamic type of the object, 
+whereas `typeid(p)` would return the pointer's static type (`Base*`).
 */
 
 
