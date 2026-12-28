@@ -16,11 +16,6 @@
 
 // -=-=-=-=-=-=-=-    Review Skills Check    -=-=-=-=-=-=-=-
 
-Before proceeding, you should be able to correctly answer the following questions and do the
-exercises.
-
-
-
 
 
 
@@ -79,19 +74,17 @@ int main() {
 // The comparison checks the actual object type, not merely the pointer type.
 
 
-/*  
+/*  Notes:
+        typeid() is an RTTI operator in C++.
 
-Notes:
+        The "Base" class must be polymorphic (have at least one virtual function) for 
+            "typeid(*p)" to identify the actual derived object's type at runtime.
 
-typeid() is an RTTI operator in C++.
+        For this example, "p" must point to a valid object, such as "b_ob" or "d_ob". 
+            An uninitialized or null pointer should not be dereferenced.
 
-The "Base" class must be polymorphic (have at least one virtual function) for 
-`typeid(*p)` to identify the actual derived object's type at runtime.
-3. For this example, `p` must point to a valid object, such as `b_ob` or `d_ob`. 
-An uninitialized or null pointer should not be dereferenced.
-
-4. `typeid(*p)` returns the dynamic type of the object, 
-whereas `typeid(p)` would return the pointer's static type (`Base*`).
+        typeid(*p) returns the dynamic type of the object,  whereas 
+        typeid(p) would return the pointer's static type ("Base*").
 */
 
 
