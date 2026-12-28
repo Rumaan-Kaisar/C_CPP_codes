@@ -42,7 +42,13 @@ exercises.
                             return 0;
                         }
 
-// solution
+
+
+
+
+ans:
+
+
 4. if( typeid ( Derived ) == typeid (*p))
 cout << "p points to derived object \n";
 else
@@ -51,19 +57,11 @@ cout << "p points to a Base object \n";
  
 */
 
-
-
-/*  
-
-Here is your code with inline comments explaining each step:
-
-```cpp
 #include <iostream>
 #include <typeinfo>
-using namespace std;
 
 class Base {
-    virtual void f() {}  // Makes Base a polymorphic class, enabling runtime type identification (RTTI).
+    virtual void f() {}  // Makes Base a polymorphic class, enabling RTTI.
 };
 
 class Derived : public Base {
@@ -79,16 +77,25 @@ int main() {
     // Solution:
     if (typeid(Derived) == typeid(*p))
         // typeid(Derived) gives the type information of Derived.
-        // typeid(*p) gives the actual runtime type of the object pointed to by p.
+        // typeid(*p) gives the "actual runtime type" of the object pointed to by p.
         // If both types match, p points to a Derived object.
-        cout << "p points to derived object\n";
+        std::cout << "p points to derived object\n";
     else
-        // If the types do not match, p points to a Base object
-        // (assuming p points to either a Base or Derived object).
-        cout << "p points to a Base object\n";
+        // If the types do not match, p points to a "Base" object
+        // (assuming p points to either a "Base" or "Derived" object).
+        std::cout << "p points to a Base object\n";
 
     return 0;
 }
+
+
+
+/*  
+
+Here is your code with inline comments explaining each step:
+
+```cpp
+
 ```
 
 **Important notes:**
