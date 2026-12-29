@@ -19,30 +19,10 @@
 
 =============================================
 
-Namespaces
-Creating a conversion function
-static class members
-const member functions and mutable
-A final look at constructors
-Using linkage specifiers and the asm keyword
-Array-based I/O
-
-
-An overview of the Standard Template Library
-The container class
-Vectors
-Lists
-Maps
-Algorithms
-The string class
-
-
-
-
 ch14_01_namespaces
 ch14_02_conversion_fn
 ch14_03_static_class_members
-ch14_04_const_member_fns_mutable
+ch14_04_const_member_fn_mutable
 ch14_05_constructors
 ch14_06_linkage_specifiers_asm
 ch14_07_array_based_io
